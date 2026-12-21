@@ -1,0 +1,19 @@
+@import "tailwindcss";
+
+:root {
+  --rmi-primary: #07509A;
+  --rmi-dark: #123B68;
+  --rmi-white: #FFFFFF;
+  --rmi-light: #F5F8FC;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Montserrat", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--rmi-light);
+  color: var(--rmi-dark);
+}

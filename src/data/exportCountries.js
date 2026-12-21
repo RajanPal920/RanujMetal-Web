@@ -1,0 +1,42 @@
+/**
+ * Export destination countries displayed in the Countries We Export section.
+ * Uses official ISO 3166-1 alpha-2 SVG flags via flagcdn.com.
+ * Edit or trim this list anytime to match your confirmed export destinations.
+ */
+export const EXPORT_COUNTRIES = [
+  { code: 'AE', name: 'United Arab Emirates', flagSrc: 'https://flagcdn.com/ae.svg' },
+  { code: 'SA', name: 'Saudi Arabia', flagSrc: 'https://flagcdn.com/sa.svg' },
+  { code: 'QA', name: 'Qatar', flagSrc: 'https://flagcdn.com/qa.svg' },
+  { code: 'OM', name: 'Oman', flagSrc: 'https://flagcdn.com/om.svg' },
+  { code: 'KW', name: 'Kuwait', flagSrc: 'https://flagcdn.com/kw.svg' },
+  { code: 'BH', name: 'Bahrain', flagSrc: 'https://flagcdn.com/bh.svg' },
+  { code: 'US', name: 'United States', flagSrc: 'https://flagcdn.com/us.svg' },
+  { code: 'CA', name: 'Canada', flagSrc: 'https://flagcdn.com/ca.svg' },
+  { code: 'MX', name: 'Mexico', flagSrc: 'https://flagcdn.com/mx.svg' },
+  { code: 'BR', name: 'Brazil', flagSrc: 'https://flagcdn.com/br.svg' },
+  { code: 'GB', name: 'United Kingdom', flagSrc: 'https://flagcdn.com/gb.svg' },
+  { code: 'DE', name: 'Germany', flagSrc: 'https://flagcdn.com/de.svg' },
+  { code: 'FR', name: 'France', flagSrc: 'https://flagcdn.com/fr.svg' },
+  { code: 'IT', name: 'Italy', flagSrc: 'https://flagcdn.com/it.svg' },
+  { code: 'ES', name: 'Spain', flagSrc: 'https://flagcdn.com/es.svg' },
+  { code: 'NL', name: 'Netherlands', flagSrc: 'https://flagcdn.com/nl.svg' },
+  { code: 'BE', name: 'Belgium', flagSrc: 'https://flagcdn.com/be.svg' },
+  { code: 'PL', name: 'Poland', flagSrc: 'https://flagcdn.com/pl.svg' },
+  { code: 'SE', name: 'Sweden', flagSrc: 'https://flagcdn.com/se.svg' },
+  { code: 'NO', name: 'Norway', flagSrc: 'https://flagcdn.com/no.svg' },
+  { code: 'CH', name: 'Switzerland', flagSrc: 'https://flagcdn.com/ch.svg' },
+  { code: 'AT', name: 'Austria', flagSrc: 'https://flagcdn.com/at.svg' },
+  { code: 'TR', name: 'Turkey', flagSrc: 'https://flagcdn.com/tr.svg' },
+  { code: 'ZA', name: 'South Africa', flagSrc: 'https://flagcdn.com/za.svg' },
+  { code: 'EG', name: 'Egypt', flagSrc: 'https://flagcdn.com/eg.svg' },
+  { code: 'KE', name: 'Kenya', flagSrc: 'https://flagcdn.com/ke.svg' },
+  { code: 'NG', name: 'Nigeria', flagSrc: 'https://flagcdn.com/ng.svg' },
+  { code: 'SG', name: 'Singapore', flagSrc: 'https://flagcdn.com/sg.svg' },
+  { code: 'MY', name: 'Malaysia', flagSrc: 'https://flagcdn.com/my.svg' },
+  { code: 'TH', name: 'Thailand', flagSrc: 'https://flagcdn.com/th.svg' },
+  { code: 'VN', name: 'Vietnam', flagSrc: 'https://flagcdn.com/vn.svg' },
+  { code: 'ID', name: 'Indonesia', flagSrc: 'https://flagcdn.com/id.svg' },
+  { code: 'JP', name: 'Japan', flagSrc: 'https://flagcdn.com/jp.svg' },
+  { code: 'KR', name: 'South Korea', flagSrc: 'https://flagcdn.com/kr.svg' },
+  { code: 'AU', name: 'Australia', flagSrc: 'https://flagcdn.com/au.svg' },
+]
