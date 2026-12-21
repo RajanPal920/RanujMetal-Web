@@ -119,7 +119,7 @@ export default function HeroSlider() {
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
     >
-      <div className="grid grid-cols-1 lg:grid-cols-12 min-h-[600px] lg:h-[660px] xl:h-[650px]">
+      <div className="grid grid-cols-1 lg:grid-cols-12 min-h-[600px] lg:h-[660px] xl:h-[675px]">
         {/* LEFT PANEL: Crisp White Content Area (Zero Overlay Conflict) */}
         <div className="order-2 lg:order-1 lg:col-span-5 flex flex-col justify-between bg-[#FFFFFF] px-5 sm:px-8 lg:pl-10 xl:pl-16 lg:pr-8 py-8 sm:py-10 lg:py-12">
           {/* Animated Slide Content */}
@@ -217,8 +217,8 @@ export default function HeroSlider() {
                   >
                     <span
                       className={`text-[12px] sm:text-[13px] font-bold tracking-[0.08em] transition-colors duration-200 ${isActive
-                          ? 'text-[#07509A]'
-                          : 'text-[#123B68]/45 group-hover:text-[#123B68]'
+                        ? 'text-[#07509A]'
+                        : 'text-[#123B68]/45 group-hover:text-[#123B68]'
                         }`}
                     >
                       {slide.id}
@@ -279,7 +279,7 @@ export default function HeroSlider() {
                 <img
                   src={slide.image}
                   alt={slide.imageAlt}
-                  className={`h-full w-full object-cover object-center transition-transform duration-[6000ms] ease-out ${isActive ? 'scale-105' : 'scale-100'
+                  className={`h-full w-full object-cover object-center brightness-[1.18] contrast-[1.06] saturate-[1.08] transition-transform duration-[6000ms] ease-out ${isActive ? 'scale-105' : 'scale-100'
                     }`}
                 />
               </div>

@@ -66,11 +66,11 @@ const PRODUCTS = [
 function ProductCard({ product, className = '', imageHeightClass = 'h-60 sm:h-64' }) {
   return (
     <article
-      className={`group flex h-full flex-col overflow-hidden rounded-xl border border-[#123B68]/12 bg-[#FFFFFF] shadow-[0_4px_18px_rgba(18,59,104,0.05)] transition-all duration-300 hover:border-[#07509A] hover:shadow-[0_12px_28px_rgba(18,59,104,0.12)] ${className}`}
+      className={`group flex h-full flex-col overflow-hidden rounded-xl border border-[#FFFFFF]/20 bg-[#123B68] shadow-[0_8px_26px_rgba(18,59,104,0.22)] transition-all duration-300 hover:border-[#FFFFFF]/60 hover:shadow-[0_14px_34px_rgba(18,59,104,0.34)] ${className}`}
     >
       {/* Dedicated Pure White Product Image Area (No Text Over Image) */}
       <div
-        className={`relative flex w-full items-center justify-center bg-[#FFFFFF] p-5 sm:p-6 overflow-hidden border-b border-[#123B68]/8 ${imageHeightClass}`}
+        className={`relative flex w-full items-center justify-center bg-[#FFFFFF] p-5 sm:p-6 overflow-hidden ${imageHeightClass}`}
       >
         <img
           src={product.image}
@@ -80,23 +80,23 @@ function ProductCard({ product, className = '', imageHeightClass = 'h-60 sm:h-64
       </div>
 
       {/* Text Content */}
-      <div className="flex flex-1 flex-col justify-between p-6 sm:p-7 bg-[#FFFFFF]">
+      <div className="flex flex-1 flex-col justify-between p-6 sm:p-7 bg-[#123B68]">
         <div>
-          <span className="inline-block text-[12px] font-bold tracking-[0.16em] text-[#07509A]">
+          <span className="inline-block text-[12px] font-bold tracking-[0.16em] text-[#FFFFFF]/70">
             {product.id}
           </span>
-          <h3 className="mt-2 text-[20px] sm:text-[22px] font-extrabold leading-[1.25] tracking-[-0.01em] text-[#123B68]">
+          <h3 className="mt-2 text-[20px] sm:text-[22px] font-extrabold leading-[1.25] tracking-[-0.01em] text-[#FFFFFF]">
             {product.title}
           </h3>
-          <p className="mt-3 text-[15px] font-medium leading-[1.6] text-[#123B68]/75">
+          <p className="mt-3 text-[15px] font-medium leading-[1.6] text-[#FFFFFF]/85">
             {product.description}
           </p>
         </div>
 
-        <div className="mt-6 pt-4 border-t border-[#123B68]/10">
+        <div className="mt-6 pt-4 border-t border-[#FFFFFF]/15">
           <a
             href={product.href}
-            className="inline-flex items-center gap-2 text-[14px] font-bold uppercase tracking-[0.06em] text-[#07509A] transition-colors duration-200 hover:text-[#123B68] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#07509A] rounded"
+            className="inline-flex items-center gap-2 text-[14px] font-bold uppercase tracking-[0.06em] text-[#FFFFFF] transition-colors duration-200 hover:text-[#F5F8FC] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFFFFF] rounded"
           >
             <span>View Products</span>
             <ArrowUpRight
@@ -179,22 +179,22 @@ export default function ProductsSection() {
 
           {/* ROW 3: Card 06 (Full-Width Horizontal Featured Card) */}
           <div className="md:col-span-2 lg:col-span-12">
-            <article className="group grid grid-cols-1 lg:grid-cols-12 overflow-hidden rounded-xl border border-[#123B68]/12 bg-[#FFFFFF] shadow-[0_4px_18px_rgba(18,59,104,0.05)] transition-all duration-300 hover:border-[#07509A] hover:shadow-[0_12px_28px_rgba(18,59,104,0.12)]">
+            <article className="group grid grid-cols-1 lg:grid-cols-12 overflow-hidden rounded-xl border border-[#FFFFFF]/20 bg-[#123B68] shadow-[0_8px_26px_rgba(18,59,104,0.22)] transition-all duration-300 hover:border-[#FFFFFF]/60 hover:shadow-[0_14px_34px_rgba(18,59,104,0.34)]">
               {/* Left Text Column */}
-              <div className="order-2 lg:order-1 lg:col-span-5 flex flex-col justify-center p-6 sm:p-8 lg:p-10 bg-[#FFFFFF]">
-                <span className="inline-block text-[12px] font-bold tracking-[0.16em] text-[#07509A]">
+              <div className="order-2 lg:order-1 lg:col-span-5 flex flex-col justify-center p-6 sm:p-8 lg:p-10 bg-[#123B68]">
+                <span className="inline-block text-[12px] font-bold tracking-[0.16em] text-[#FFFFFF]/70">
                   {card06.id}
                 </span>
-                <h3 className="mt-2 text-[22px] sm:text-[26px] lg:text-[28px] font-extrabold leading-[1.2] tracking-[-0.01em] text-[#123B68]">
+                <h3 className="mt-2 text-[22px] sm:text-[26px] lg:text-[28px] font-extrabold leading-[1.2] tracking-[-0.01em] text-[#FFFFFF]">
                   {card06.title}
                 </h3>
-                <p className="mt-3.5 text-[15px] sm:text-[16px] font-medium leading-[1.65] text-[#123B68]/75">
+                <p className="mt-3.5 text-[15px] sm:text-[16px] font-medium leading-[1.65] text-[#FFFFFF]/85">
                   {card06.description}
                 </p>
-                <div className="mt-7 pt-5 border-t border-[#123B68]/10">
+                <div className="mt-7 pt-5 border-t border-[#FFFFFF]/15">
                   <a
                     href={card06.href}
-                    className="inline-flex items-center gap-2 text-[14px] font-bold uppercase tracking-[0.06em] text-[#07509A] transition-colors duration-200 hover:text-[#123B68] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#07509A] rounded"
+                    className="inline-flex items-center gap-2 text-[14px] font-bold uppercase tracking-[0.06em] text-[#FFFFFF] transition-colors duration-200 hover:text-[#F5F8FC] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFFFFF] rounded"
                   >
                     <span>View Products</span>
                     <ArrowUpRight
@@ -207,7 +207,7 @@ export default function ProductsSection() {
               </div>
 
               {/* Right Dedicated Pure White Image Column */}
-              <div className="order-1 lg:order-2 lg:col-span-7 flex items-center justify-center bg-[#FFFFFF] p-6 sm:p-8 h-64 sm:h-72 lg:h-[320px] border-b lg:border-b-0 lg:border-l border-[#123B68]/8 overflow-hidden">
+              <div className="order-1 lg:order-2 lg:col-span-7 flex items-center justify-center bg-[#FFFFFF] p-6 sm:p-8 h-64 sm:h-72 lg:h-[320px] overflow-hidden">
                 <img
                   src={card06.image}
                   alt={card06.imageAlt}

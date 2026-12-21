@@ -1,5 +1,7 @@
-import { useEffect, useState } from 'react'
+import { useEffect } from 'react'
+import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
 import { Award } from 'lucide-react'
+
 import Navbar from './components/Navbar'
 import HeroSlider from './components/HeroSlider'
 import MarqueeSection from './components/MarqueeSection'
@@ -12,6 +14,7 @@ import ExportCountriesSection from './components/ExportCountriesSection'
 import CtaSection from './components/CtaSection'
 import Footer from './components/Footer'
 import FloatingContactButtons from './components/FloatingContactButtons'
+import AboutPage from './pages/AboutPage'
 
 function PageBanner({ label, title, description }) {
   return (
@@ -33,6 +36,51 @@ function PageBanner({ label, title, description }) {
         )}
       </div>
     </section>
+  )
+}
+
+function HomePage() {
+  return (
+    <>
+      <HeroSlider />
+      <MarqueeSection />
+      <ProductsSection />
+      <AboutSection />
+      <WhyChooseSection />
+      <MaterialsSection />
+      <IndustriesSection />
+      <ExportCountriesSection />
+      <CtaSection />
+    </>
+  )
+}
+
+function ProductsPage() {
+  return (
+    <>
+      <PageBanner
+        label="OUR PRODUCT RANGE"
+        title="Products"
+        description="Explore our range of stainless steel, copper, brass, aluminium, pipes, fittings, sheets, plates, bars and fasteners."
+      />
+      <ProductsSection />
+      <CtaSection />
+    </>
+  )
+}
+
+function MaterialsPage() {
+  return (
+    <>
+      <PageBanner
+        label="MATERIAL CATALOG"
+        title="Materials"
+        description="Discover our ferrous and non-ferrous metal materials for diverse industrial requirements."
+      />
+      <MaterialsSection />
+      <IndustriesSection />
+      <CtaSection />
+    </>
   )
 }
 
@@ -65,102 +113,50 @@ function CertificatesPage() {
   )
 }
 
-function getRouteFromHash() {
-  const hash = window.location.hash.replace(/^#/, '')
-  if (!hash || hash === '/' || hash === 'home') return '/'
-  if (hash.startsWith('/')) return hash
-  return `/${hash}`
+function ContactPage() {
+  return (
+    <>
+      <PageBanner
+        label="LET'S CONNECT"
+        title="Contact Us"
+        description="Get in touch with Ranuja Metal Industries for your industrial metal requirements."
+      />
+      <CtaSection />
+    </>
+  )
+}
+
+// Scrolls to top whenever the route changes (replaces your manual scroll logic)
+function ScrollToTopOnRouteChange() {
+  const { pathname } = useLocation()
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }, [pathname])
+  return null
 }
 
 export default function App() {
-  const [route, setRoute] = useState(getRouteFromHash)
-
-  useEffect(() => {
-    const handleHashChange = () => {
-      setRoute(getRouteFromHash())
-      window.scrollTo({ top: 0, behavior: 'smooth' })
-    }
-    window.addEventListener('hashchange', handleHashChange)
-    return () => window.removeEventListener('hashchange', handleHashChange)
-  }, [])
-
-  const renderPage = () => {
-    switch (route) {
-      case '/about':
-        return (
-          <>
-            <PageBanner
-              label="WHO WE ARE"
-              title="About Ranuja Metal Industries"
-              description="Your Trusted Partner in Ferrous & Non-Ferrous Metals."
-            />
-            <AboutSection />
-            <WhyChooseSection />
-            <CtaSection />
-          </>
-        )
-      case '/products':
-        return (
-          <>
-            <PageBanner
-              label="OUR PRODUCT RANGE"
-              title="Products"
-              description="Explore our range of stainless steel, copper, brass, aluminium, pipes, fittings, sheets, plates, bars and fasteners."
-            />
-            <ProductsSection />
-            <CtaSection />
-          </>
-        )
-      case '/materials':
-        return (
-          <>
-            <PageBanner
-              label="MATERIAL CATALOG"
-              title="Materials"
-              description="Discover our ferrous and non-ferrous metal materials for diverse industrial requirements."
-            />
-            <MaterialsSection />
-            <IndustriesSection />
-            <CtaSection />
-          </>
-        )
-      case '/certificates':
-        return <CertificatesPage />
-      case '/contact':
-      case '/quote':
-        return (
-          <>
-            <PageBanner
-              label="LET'S CONNECT"
-              title="Contact Us"
-              description="Get in touch with Ranuja Metal Industries for your industrial metal requirements."
-            />
-            <CtaSection />
-          </>
-        )
-      default:
-        return (
-          <>
-            <HeroSlider />
-            <MarqueeSection />
-            <ProductsSection />
-            <AboutSection />
-            <WhyChooseSection />
-            <MaterialsSection />
-            <IndustriesSection />
-            <ExportCountriesSection />
-            <CtaSection />
-          </>
-        )
-    }
-  }
-
   return (
-    <div className="min-h-screen bg-[#F5F8FC]">
-      <Navbar />
-      <main>{renderPage()}</main>
-      <Footer />
-      <FloatingContactButtons />
-    </div>
+    <BrowserRouter>
+      <ScrollToTopOnRouteChange />
+      <div className="min-h-screen bg-[#F5F8FC]">
+        <Navbar />
+        <main>
+          <Routes>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/about" element={<AboutPage />} />
+            <Route path="/products" element={<ProductsPage />} />
+            <Route path="/materials" element={<MaterialsPage />} />
+            <Route path="/certificates" element={<CertificatesPage />} />
+            <Route path="/contact" element={<ContactPage />} />
+            <Route path="/quote" element={<ContactPage />} />
+            {/* Fallback: unknown path → Home */}
+            <Route path="*" element={<HomePage />} />
+          </Routes>
+        </main>
+        <Footer />
+        <FloatingContactButtons />
+      </div>
+    </BrowserRouter>
   )
 }

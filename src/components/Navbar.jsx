@@ -1,19 +1,31 @@
 import { useEffect, useState } from 'react'
+import { useLocation } from 'react-router-dom'
 import { ChevronDown, Menu, X } from 'lucide-react'
 import rmiLogo from '../assets/rmi-logo.png'
 
 const NAV_LINKS = [
-  { label: 'Home', href: '#/' },
-  { label: 'About', href: '#/about' },
-  { label: 'Products', href: '#/products', hasDropdown: true },
-  { label: 'Materials', href: '#/materials' },
-  { label: 'Certificates', href: '#/certificates' },
-  { label: 'Contact', href: '#/contact' },
+  { label: 'Home', href: '/' },
+  { label: 'About', href: '/about' },
+  { label: 'Products', href: '/products', hasDropdown: true },
+  { label: 'Materials', href: '/materials' },
+  { label: 'Certificates', href: '/certificates' },
+  { label: 'Contact', href: '/contact' },
 ]
 
 export default function Navbar() {
-  const [activeLink, setActiveLink] = useState('Home')
+  const location = useLocation()
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
+
+  // Derive the active link from the current URL path.
+  // Match the exact path first; otherwise fall back to prefix match so
+  // nested routes like /products/stainless still highlight "Products".
+  const pathname = location.pathname
+  const activeLink =
+    NAV_LINKS.find((item) => item.href === pathname)?.label ||
+    NAV_LINKS.find(
+      (item) => item.href !== '/' && pathname.startsWith(item.href)
+    )?.label ||
+    'Home'
 
   useEffect(() => {
     if (!isMobileMenuOpen) return
@@ -34,10 +46,10 @@ export default function Navbar() {
     }
   }, [isMobileMenuOpen])
 
-  const handleLinkClick = (label) => {
-    setActiveLink(label)
+  // Close the mobile drawer whenever the route changes
+  useEffect(() => {
     setIsMobileMenuOpen(false)
-  }
+  }, [location.pathname])
 
   return (
     <header className="sticky top-0 z-50 w-full bg-[#FFFFFF] border-b border-[#123B68]/10 shadow-[0_2px_10px_rgba(18,59,104,0.06)]">
@@ -45,7 +57,7 @@ export default function Navbar() {
         {/* Left: Official RMI Logo */}
         <a
           href="#home"
-          onClick={() => handleLinkClick('Home')}
+          onClick={() => setIsMobileMenuOpen(false)}
           className="flex shrink-0 items-center py-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#07509A] focus-visible:ring-offset-2 rounded"
           aria-label="Ranuja Metal Industries Home"
         >
@@ -66,7 +78,7 @@ export default function Navbar() {
                   <li key={item.label}>
                     <a
                       href={item.href}
-                      onClick={() => handleLinkClick(item.label)}
+                      onClick={() => setIsMobileMenuOpen(false)}
                       aria-current={isActive ? 'page' : undefined}
                       className={`group relative inline-flex items-center gap-1 py-2 text-[17px] xl:text-[18px] font-bold tracking-[0.01em] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#07509A] focus-visible:ring-offset-2 rounded ${isActive ? 'text-[#07509A]' : 'text-[#123B68]'
                         }`}
@@ -75,8 +87,8 @@ export default function Navbar() {
                       <span className="relative inline-block overflow-hidden leading-[1.2]">
                         <span
                           className={`block transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${isActive
-                            ? 'text-[#07509A]'
-                            : 'group-hover:-translate-y-full'
+                              ? 'text-[#07509A]'
+                              : 'group-hover:-translate-y-full'
                             }`}
                         >
                           {item.label}
@@ -101,16 +113,14 @@ export default function Navbar() {
                       {/* Top precision tick */}
                       <span
                         className={`absolute top-0 left-1/2 h-[2px] w-4 -translate-x-1/2 bg-[#07509A] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${isActive
-                          ? 'opacity-100 scale-x-100'
-                          : 'opacity-0 scale-x-0 group-hover:opacity-100 group-hover:scale-x-100'
+                            ? 'opacity-100 scale-x-100'
+                            : 'opacity-0 scale-x-0 group-hover:opacity-100 group-hover:scale-x-100'
                           }`}
                         aria-hidden="true"
                       />
                       {/* Center-out bottom indicator bar */}
                       <span
-                        className={`absolute bottom-0 left-1/2 h-[3px] w-full -translate-x-1/2 bg-[#07509A] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] origin-center ${isActive
-                          ? 'scale-x-100'
-                          : 'scale-x-0 group-hover:scale-x-100'
+                        className={`absolute bottom-0 left-1/2 h-[3px] w-full -translate-x-1/2 bg-[#07509A] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] origin-center ${isActive ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
                           }`}
                         aria-hidden="true"
                       />
@@ -164,9 +174,7 @@ export default function Navbar() {
 
       {/* Mobile / Tablet Slide-In Drawer Backdrop */}
       <div
-        className={`fixed inset-0 z-50 bg-[#123B68]/40 transition-opacity duration-300 lg:hidden ${isMobileMenuOpen
-          ? 'opacity-100 pointer-events-auto'
-          : 'opacity-0 pointer-events-none'
+        className={`fixed inset-0 z-50 bg-[#123B68]/40 transition-opacity duration-300 lg:hidden ${isMobileMenuOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
           }`}
         onClick={() => setIsMobileMenuOpen(false)}
         aria-hidden="true"
@@ -208,11 +216,11 @@ export default function Navbar() {
                 <li key={item.label}>
                   <a
                     href={item.href}
-                    onClick={() => handleLinkClick(item.label)}
+                    onClick={() => setIsMobileMenuOpen(false)}
                     aria-current={isActive ? 'page' : undefined}
                     className={`flex items-center justify-between rounded-md px-4 py-3 text-lg font-bold transition-colors duration-200 ${isActive
-                      ? 'bg-[#F5F8FC] text-[#07509A] border-l-4 border-[#07509A]'
-                      : 'text-[#123B68] hover:bg-[#F5F8FC] hover:text-[#07509A] border-l-4 border-transparent'
+                        ? 'bg-[#F5F8FC] text-[#07509A] border-l-4 border-[#07509A]'
+                        : 'text-[#123B68] hover:bg-[#F5F8FC] hover:text-[#07509A] border-l-4 border-transparent'
                       }`}
                   >
                     <span>{item.label}</span>

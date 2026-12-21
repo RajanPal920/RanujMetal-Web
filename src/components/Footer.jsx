@@ -3,12 +3,12 @@ import { WhatsAppIcon } from './FloatingContactButtons'
 import rmiLogo from '../assets/rmi-logo.png'
 
 const QUICK_LINKS = [
-  { label: 'Home', href: '#/' },
-  { label: 'About', href: '#/about' },
-  { label: 'Products', href: '#/products' },
-  { label: 'Materials', href: '#/materials' },
-  { label: 'Certificates', href: '#/certificates' },
-  { label: 'Contact', href: '#/contact' },
+  { label: 'Home', href: '/' },
+  { label: 'About', href: '/about' },
+  { label: 'Products', href: '/products' },
+  { label: 'Materials', href: '/materials' },
+  { label: 'Certificates', href: '/certificates' },
+  { label: 'Contact', href: '/contact' },
 ]
 
 const PRODUCT_LINKS = [
