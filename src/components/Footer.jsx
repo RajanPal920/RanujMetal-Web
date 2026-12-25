@@ -26,7 +26,7 @@ export default function Footer() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-14 sm:pt-16 lg:pt-20 pb-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 xl:gap-10">
           {/* COLUMN 1: Large Logo & Company Introduction */}
-          <div className="md:col-span-2 lg:col-span-4 flex flex-col items-center md:items-start text-center md:text-left">
+          <div className="md:col-span-2 lg:col-span-4 flex flex-col items-start text-left">
             <a
               href="#home"
               aria-label="Ranuja Metal Industries Home"

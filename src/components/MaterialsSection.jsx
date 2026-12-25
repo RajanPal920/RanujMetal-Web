@@ -60,19 +60,11 @@ function MaterialCard({ material }) {
   return (
     <article className="group/card flex h-full w-[290px] sm:w-[330px] lg:w-[360px] shrink-0 flex-col overflow-hidden rounded-2xl border-2 border-[#07509A] bg-[#07509A] p-4 shadow-[0_10px_26px_rgba(7,80,154,0.2)] transition-all duration-300 hover:border-[#123B68] hover:bg-[#123B68] hover:shadow-[0_16px_36px_rgba(18,59,104,0.28)]">
       {/* TOP: Clean Rounded White Image Frame Inside Blue Card */}
-      <div
-        className={`relative w-full overflow-hidden rounded-xl bg-[#FFFFFF] h-52 sm:h-56 lg:h-60 ${
-          material.imageFit === 'contain' ? 'p-4' : 'p-0'
-        }`}
-      >
+      <div className="relative w-full overflow-hidden rounded-xl bg-[#FFFFFF] h-52 sm:h-56 lg:h-60">
         <img
           src={material.image}
           alt={material.imageAlt}
-          className={`h-full w-full transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/card:scale-105 ${
-            material.imageFit === 'contain'
-              ? 'object-contain object-center'
-              : 'object-cover object-center'
-          }`}
+          className="h-full w-full object-cover object-center transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/card:scale-105"
         />
       </div>
 

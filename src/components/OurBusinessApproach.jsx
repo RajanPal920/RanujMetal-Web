@@ -56,31 +56,31 @@ function OurBusinessApproach() {
         <section
             ref={sectionRef}
             aria-labelledby="about-business-approach-heading"
-            className="w-full bg-[#FFFFFF] border-b border-[#123B68]/10 py-16 sm:py-20 lg:py-24 overflow-hidden"
+            className="w-full bg-[#07509A] border-b border-[#123B68]/20 py-16 sm:py-20 lg:py-24 overflow-hidden"
         >
             <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                 {/* ── Editorial Section Heading (same pattern as previous sections) ── */}
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-end pb-10 sm:pb-12 border-b border-[#123B68]/12">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-end pb-10 sm:pb-12 border-b border-[#FFFFFF]/20">
                     <div className="lg:col-span-7">
                         <div className="inline-flex items-center gap-3">
-                            <span className="h-[3px] w-10 bg-[#07509A]" aria-hidden="true" />
-                            <span className="text-[12.5px] sm:text-[13px] font-bold uppercase tracking-[0.2em] text-[#07509A]">
+                            <span className="h-[3px] w-10 bg-[#FFFFFF]" aria-hidden="true" />
+                            <span className="text-[12.5px] sm:text-[13px] font-bold uppercase tracking-[0.2em] text-[#FFFFFF]">
                                 HOW WE WORK
                             </span>
                         </div>
                         <h2
                             id="about-business-approach-heading"
-                            className="mt-3 text-[32px] sm:text-[42px] lg:text-[48px] font-extrabold leading-[1.08] tracking-[-0.02em] text-[#123B68]"
+                            className="mt-3 text-[32px] sm:text-[42px] lg:text-[48px] font-extrabold leading-[1.08] tracking-[-0.02em] text-[#FFFFFF]"
                         >
                             Our Business Approach
                         </h2>
-                        <p className="mt-3 text-[18px] sm:text-[20px] font-extrabold leading-[1.3] text-[#123B68]">
+                        <p className="mt-3 text-[18px] sm:text-[20px] font-extrabold leading-[1.3] text-[#F5F8FC]">
                             Focused on Metal Products. Built Around Industrial Requirements.
                         </p>
                     </div>
 
                     <div className="lg:col-span-5">
-                        <p className="text-[15px] sm:text-[16px] font-medium leading-[1.65] text-[#123B68]/80">
+                        <p className="text-[15px] sm:text-[16px] font-medium leading-[1.65] text-[#FFFFFF]/90">
                             Ranuja Metal Industries focuses on supplying a diverse selection of
                             ferrous and non-ferrous metal products, bringing multiple material
                             categories and product forms together for different industrial
@@ -140,10 +140,7 @@ function OurBusinessApproach() {
                                         </span>
                                         {/* Small directional arrow after the number */}
                                         <ArrowRight
-                                            className={`h-4 w-4 transition-transform duration-300 ${isFeatured
-                                                ? 'text-[#07509A]'
-                                                : 'text-[#123B68]/40'
-                                                } group-hover:translate-x-1`}
+                                            className="h-4 w-4 text-[#FFFFFF]/85 transition-transform duration-300 group-hover:translate-x-1"
                                             strokeWidth={2.5}
                                             aria-hidden="true"
                                         />
@@ -151,10 +148,10 @@ function OurBusinessApproach() {
 
                                     {/* Image block with varied height + reveal */}
                                     <div
-                                        className={`relative ${imageHeight} overflow-hidden rounded-lg border ${isFeatured
-                                            ? 'border-[#07509A]'
-                                            : 'border-[#123B68]/15'
-                                            } bg-[#F5F8FC] transition-all duration-700 ease-out`}
+                                        className={`relative ${imageHeight} overflow-hidden rounded-lg border-2 ${isFeatured
+                                            ? 'border-[#FFFFFF]'
+                                            : 'border-[#FFFFFF]/80'
+                                            } bg-[#F5F8FC] shadow-[0_10px_26px_rgba(18,59,104,0.22)] transition-all duration-700 ease-out`}
                                         style={{
                                             transitionDelay: visible
                                                 ? `${index * 140 + 250}ms`
@@ -169,11 +166,11 @@ function OurBusinessApproach() {
                                         />
                                     </div>
 
-                                    {/* Text block */}
+                                    {/* Text block — crisp high-contrast card */}
                                     <div
-                                        className={`mt-5 sm:mt-6 ${isFeatured
-                                            ? 'p-5 sm:p-6 rounded-lg bg-[#123B68]'
-                                            : ''
+                                        className={`mt-4 sm:mt-5 p-5 sm:p-6 rounded-lg shadow-[0_10px_26px_rgba(18,59,104,0.2)] ${isFeatured
+                                            ? 'bg-[#123B68] border border-[#FFFFFF]/20'
+                                            : 'bg-[#FFFFFF] border border-[#FFFFFF]'
                                             }`}
                                     >
                                         <h3
@@ -184,7 +181,7 @@ function OurBusinessApproach() {
                                         </h3>
                                         <p
                                             className={`mt-2 text-[14px] sm:text-[15px] font-medium leading-[1.65] ${isFeatured
-                                                ? 'text-[#FFFFFF]/80'
+                                                ? 'text-[#FFFFFF]/85'
                                                 : 'text-[#123B68]/80'
                                                 }`}
                                         >

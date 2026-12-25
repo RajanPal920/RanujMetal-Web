@@ -102,34 +102,34 @@ export default function AboutProductRangeSection() {
   return (
     <section
       aria-labelledby="about-product-range-heading"
-      className="w-full bg-[#FFFFFF] border-b border-[#123B68]/10 py-16 sm:py-20 lg:py-24 overflow-hidden"
+      className="w-full bg-[#07509A] border-b border-[#123B68]/20 py-16 sm:py-20 lg:py-24 overflow-hidden"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Editorial Section Heading */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-end pb-10 sm:pb-12 border-b border-[#123B68]/12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-end pb-10 sm:pb-12 border-b border-[#FFFFFF]/20">
           <div className="lg:col-span-7">
             <div className="inline-flex items-center gap-3">
-              <span className="h-[3px] w-10 bg-[#07509A]" aria-hidden="true" />
-              <span className="text-[12.5px] sm:text-[13px] font-bold uppercase tracking-[0.2em] text-[#07509A]">
+              <span className="h-[3px] w-10 bg-[#FFFFFF]" aria-hidden="true" />
+              <span className="text-[12.5px] sm:text-[13px] font-bold uppercase tracking-[0.2em] text-[#FFFFFF]">
                 OUR PRODUCT RANGE
               </span>
             </div>
             <h2
               id="about-product-range-heading"
-              className="mt-3 text-[32px] sm:text-[42px] lg:text-[48px] font-extrabold leading-[1.08] tracking-[-0.02em] text-[#123B68]"
+              className="mt-3 text-[32px] sm:text-[42px] lg:text-[48px] font-extrabold leading-[1.08] tracking-[-0.02em] text-[#FFFFFF]"
             >
               A Complete Range of Industrial Metal Products
             </h2>
           </div>
 
           <div className="lg:col-span-5">
-            <p className="text-[15px] sm:text-[16px] font-medium leading-[1.65] text-[#123B68]/80">
+            <p className="text-[15px] sm:text-[16px] font-medium leading-[1.65] text-[#FFFFFF]/90">
               Explore our extensive range of ferrous and non-ferrous metal
               products, including stainless steel, copper, brass, aluminium,
               pipes, fittings, sheets, plates, bars and industrial raw
               materials.
             </p>
-            <p className="mt-3 text-[13.5px] font-bold text-[#07509A]">
+            <p className="mt-3 text-[13.5px] font-bold text-[#F5F8FC]">
               Different materials. Diverse industrial requirements. One product
               range.
             </p>
@@ -154,22 +154,22 @@ export default function AboutProductRangeSection() {
                 <ExploreLink light />
               </div>
             </div>
-            <div className="order-1 sm:order-2 sm:col-span-6 flex items-center justify-center bg-[#FFFFFF] p-5 sm:p-6 h-56 sm:h-auto overflow-hidden">
+            <div className="order-1 sm:order-2 sm:col-span-6 flex items-center justify-center bg-[#FFFFFF] h-56 sm:h-auto overflow-hidden">
               <img
                 src={c1.image}
                 alt={c1.imageAlt}
-                className="h-full w-full object-contain transition-transform duration-500 ease-out group-hover:scale-105"
+                className="h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
               />
             </div>
           </article>
 
           {/* ROW 1: Panel 02 (~40% Light Blue Vertical) */}
           <article className="md:col-span-2 lg:col-span-5 group flex flex-col overflow-hidden rounded-lg border border-[#123B68]/15 bg-[#F5F8FC]">
-            <div className="flex h-52 sm:h-56 w-full items-center justify-center bg-[#FFFFFF] p-5 border-b border-[#123B68]/10 overflow-hidden">
+            <div className="flex h-52 sm:h-56 w-full items-center justify-center bg-[#FFFFFF] border-b border-[#123B68]/10 overflow-hidden">
               <img
                 src={c2.image}
                 alt={c2.imageAlt}
-                className="h-full w-full object-contain transition-transform duration-500 ease-out group-hover:scale-105"
+                className="h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
               />
             </div>
             <div className="flex flex-1 flex-col justify-between p-6">
@@ -190,11 +190,11 @@ export default function AboutProductRangeSection() {
 
           {/* ROW 2: Panel 03 (Crisp White Bordered) */}
           <article className="md:col-span-1 lg:col-span-4 group flex flex-col overflow-hidden rounded-lg border-2 border-[#123B68]/15 bg-[#FFFFFF]">
-            <div className="flex h-48 w-full items-center justify-center bg-[#FFFFFF] p-5 border-b border-[#123B68]/8 overflow-hidden">
+            <div className="flex h-48 w-full items-center justify-center bg-[#FFFFFF] border-b border-[#123B68]/8 overflow-hidden">
               <img
                 src={c3.image}
                 alt={c3.imageAlt}
-                className="h-full w-full object-contain transition-transform duration-500 ease-out group-hover:scale-105"
+                className="h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
               />
             </div>
             <div className="flex flex-1 flex-col justify-between p-6">
@@ -229,22 +229,22 @@ export default function AboutProductRangeSection() {
                 <ExploreLink light />
               </div>
             </div>
-            <div className="flex h-48 w-full items-center justify-center bg-[#FFFFFF] p-5 border-t border-[#07509A] overflow-hidden">
+            <div className="flex h-48 w-full items-center justify-center bg-[#FFFFFF] border-t border-[#07509A] overflow-hidden">
               <img
                 src={c4.image}
                 alt={c4.imageAlt}
-                className="h-full w-full object-contain transition-transform duration-500 ease-out group-hover:scale-105"
+                className="h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
               />
             </div>
           </article>
 
           {/* ROW 2: Panel 05 (Light Surface Card) */}
           <article className="md:col-span-2 lg:col-span-4 group flex flex-col overflow-hidden rounded-lg border border-[#123B68]/15 bg-[#F5F8FC]">
-            <div className="flex h-48 w-full items-center justify-center bg-[#FFFFFF] p-5 border-b border-[#123B68]/10 overflow-hidden">
+            <div className="flex h-48 w-full items-center justify-center bg-[#FFFFFF] border-b border-[#123B68]/10 overflow-hidden">
               <img
                 src={c5.image}
                 alt={c5.imageAlt}
-                className="h-full w-full object-contain transition-transform duration-500 ease-out group-hover:scale-105"
+                className="h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
               />
             </div>
             <div className="flex flex-1 flex-col justify-between p-6">
@@ -265,11 +265,11 @@ export default function AboutProductRangeSection() {
 
           {/* ROW 3: Panel 06 (Full-Width Horizontal Showcase) */}
           <article className="md:col-span-2 lg:col-span-12 group grid grid-cols-1 lg:grid-cols-12 overflow-hidden rounded-lg border border-[#123B68] bg-[#123B68]">
-            <div className="lg:col-span-7 flex items-center justify-center bg-[#FFFFFF] p-6 sm:p-8 h-60 sm:h-72 lg:h-[300px] overflow-hidden">
+            <div className="lg:col-span-7 flex items-center justify-center bg-[#FFFFFF] h-60 sm:h-72 lg:h-[300px] overflow-hidden">
               <img
                 src={c6.image}
                 alt={c6.imageAlt}
-                className="h-full w-full object-contain transition-transform duration-500 ease-out group-hover:scale-105"
+                className="h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
               />
             </div>
             <div className="lg:col-span-5 flex flex-col justify-between p-6 sm:p-8 lg:p-10">

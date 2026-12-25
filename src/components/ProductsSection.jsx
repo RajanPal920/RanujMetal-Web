@@ -68,14 +68,14 @@ function ProductCard({ product, className = '', imageHeightClass = 'h-60 sm:h-64
     <article
       className={`group flex h-full flex-col overflow-hidden rounded-xl border border-[#FFFFFF]/20 bg-[#123B68] shadow-[0_8px_26px_rgba(18,59,104,0.22)] transition-all duration-300 hover:border-[#FFFFFF]/60 hover:shadow-[0_14px_34px_rgba(18,59,104,0.34)] ${className}`}
     >
-      {/* Dedicated Pure White Product Image Area (No Text Over Image) */}
+      {/* Dedicated Product Image Area (Full-Bleed Cover) */}
       <div
-        className={`relative flex w-full items-center justify-center bg-[#FFFFFF] p-5 sm:p-6 overflow-hidden ${imageHeightClass}`}
+        className={`relative flex w-full items-center justify-center bg-[#FFFFFF] overflow-hidden ${imageHeightClass}`}
       >
         <img
           src={product.image}
           alt={product.imageAlt}
-          className="h-full w-full object-contain transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
+          className="h-full w-full object-cover object-center transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
         />
       </div>
 
@@ -206,12 +206,12 @@ export default function ProductsSection() {
                 </div>
               </div>
 
-              {/* Right Dedicated Pure White Image Column */}
-              <div className="order-1 lg:order-2 lg:col-span-7 flex items-center justify-center bg-[#FFFFFF] p-6 sm:p-8 h-64 sm:h-72 lg:h-[320px] overflow-hidden">
+              {/* Right Dedicated Image Column */}
+              <div className="order-1 lg:order-2 lg:col-span-7 flex items-center justify-center bg-[#FFFFFF] h-64 sm:h-72 lg:h-[320px] overflow-hidden">
                 <img
                   src={card06.image}
                   alt={card06.imageAlt}
-                  className="h-full w-full object-contain transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
+                  className="h-full w-full object-cover object-center transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
                 />
               </div>
             </article>

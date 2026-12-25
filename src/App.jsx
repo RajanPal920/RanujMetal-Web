@@ -15,6 +15,9 @@ import CtaSection from './components/CtaSection'
 import Footer from './components/Footer'
 import FloatingContactButtons from './components/FloatingContactButtons'
 import AboutPage from './pages/AboutPage'
+import ProductsPage from './pages/ProductsPage'   // ✅ NEW — imports the hero page
+import ProductDetailPage from './pages/ProductDetailPage'
+import ContactPage from './pages/ContactPage'
 
 function PageBanner({ label, title, description }) {
   return (
@@ -55,19 +58,7 @@ function HomePage() {
   )
 }
 
-function ProductsPage() {
-  return (
-    <>
-      <PageBanner
-        label="OUR PRODUCT RANGE"
-        title="Products"
-        description="Explore our range of stainless steel, copper, brass, aluminium, pipes, fittings, sheets, plates, bars and fasteners."
-      />
-      <ProductsSection />
-      <CtaSection />
-    </>
-  )
-}
+// ❌ REMOVED the inline ProductsPage() — it now lives in ./pages/ProductsPage.jsx
 
 function MaterialsPage() {
   return (
@@ -113,20 +104,6 @@ function CertificatesPage() {
   )
 }
 
-function ContactPage() {
-  return (
-    <>
-      <PageBanner
-        label="LET'S CONNECT"
-        title="Contact Us"
-        description="Get in touch with Ranuja Metal Industries for your industrial metal requirements."
-      />
-      <CtaSection />
-    </>
-  )
-}
-
-// Scrolls to top whenever the route changes (replaces your manual scroll logic)
 function ScrollToTopOnRouteChange() {
   const { pathname } = useLocation()
   useEffect(() => {
@@ -146,11 +123,11 @@ export default function App() {
             <Route path="/" element={<HomePage />} />
             <Route path="/about" element={<AboutPage />} />
             <Route path="/products" element={<ProductsPage />} />
+            <Route path="/products/:slug" element={<ProductDetailPage />} />
             <Route path="/materials" element={<MaterialsPage />} />
             <Route path="/certificates" element={<CertificatesPage />} />
             <Route path="/contact" element={<ContactPage />} />
             <Route path="/quote" element={<ContactPage />} />
-            {/* Fallback: unknown path → Home */}
             <Route path="*" element={<HomePage />} />
           </Routes>
         </main>

@@ -1,5 +1,6 @@
 // OurStrengths.jsx
 import React, { useEffect, useRef, useState } from 'react';
+import strengthsWarehouse from '../assets/strengths-warehouse.jpg';
 
 const strengths = [
     {
@@ -89,8 +90,8 @@ const OurStrengths = () => {
                                 }`}
                         >
                             <img
-                                src="https://images.unsplash.com/photo-1581091226033-d5c48150dbaa?w=1200&q=80"
-                                alt="Industrial metal warehouse with organized stainless steel sheets and plates"
+                                src={strengthsWarehouse}
+                                alt="Industrial metal warehouse with square tubes and steel stock"
                                 className="w-full h-full object-cover"
                                 loading="lazy"
                             />
