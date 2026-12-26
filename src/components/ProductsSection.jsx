@@ -1,119 +1,10 @@
-import { ArrowUpRight } from 'lucide-react'
-import productStainless from '../assets/product-stainless.jpg'
-import productCopperBrass from '../assets/product-copper-brass.jpg'
-import productAluminium from '../assets/product-aluminium.jpg'
-import productPipes from '../assets/product-pipes.jpg'
-import productSheetsCircles from '../assets/product-sheets-circles.jpg'
-import productBarsFasteners from '../assets/product-bars-fasteners.jpg'
+import { ArrowRight } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import { PRODUCTS } from '../data/products'
 
-const PRODUCTS = [
-  {
-    id: '01',
-    title: 'STAINLESS STEEL PRODUCTS',
-    description:
-      'Explore our range of stainless steel materials including SS 202, SS 304 and SS 410.',
-    image: productStainless,
-    imageAlt: 'Stainless steel sheets, polished coil, and round bars on white background',
-    href: '#products',
-  },
-  {
-    id: '02',
-    title: 'COPPER & BRASS PRODUCTS',
-    description:
-      'Quality copper and brass materials for diverse industrial and commercial applications.',
-    image: productCopperBrass,
-    imageAlt: 'Polished copper sheets, copper round rods, and brass rods on white background',
-    href: '#products',
-  },
-  {
-    id: '03',
-    title: 'ALUMINIUM PRODUCTS',
-    description:
-      'A range of aluminium materials for various industrial requirements.',
-    image: productAluminium,
-    imageAlt: 'Brushed aluminium sheets, thick plates, and solid bars on white background',
-    href: '#products',
-  },
-  {
-    id: '04',
-    title: 'PIPES & PIPE FITTINGS',
-    description:
-      'Industrial pipes and pipe fittings supplied for a wide range of applications.',
-    image: productPipes,
-    imageAlt: 'Stainless steel pipes, 90-degree elbow, tee, and flange fittings on white background',
-    href: '#products',
-  },
-  {
-    id: '05',
-    title: 'SHEETS, PLATES, CIRCLES & RINGS',
-    description:
-      'Different metal sheets, plates, circles and rings for industrial applications.',
-    image: productSheetsCircles,
-    imageAlt: 'Flat metal sheets, circular discs, and brushed hollow metal rings on white background',
-    href: '#products',
-  },
-  {
-    id: '06',
-    title: 'BARS, FASTENERS & FILLER WIRES',
-    description:
-      'Round bars, hex bars, nuts, bolts, filler wires and industrial raw materials.',
-    image: productBarsFasteners,
-    imageAlt: 'Metal round bars, hex bars, nuts, bolts, and coiled filler wires on white background',
-    href: '#products',
-  },
-]
-
-function ProductCard({ product, className = '', imageHeightClass = 'h-60 sm:h-64' }) {
-  return (
-    <article
-      className={`group flex h-full flex-col overflow-hidden rounded-xl border border-[#FFFFFF]/20 bg-[#123B68] shadow-[0_8px_26px_rgba(18,59,104,0.22)] transition-all duration-300 hover:border-[#FFFFFF]/60 hover:shadow-[0_14px_34px_rgba(18,59,104,0.34)] ${className}`}
-    >
-      {/* Dedicated Product Image Area (Full-Bleed Cover) */}
-      <div
-        className={`relative flex w-full items-center justify-center bg-[#FFFFFF] overflow-hidden ${imageHeightClass}`}
-      >
-        <img
-          src={product.image}
-          alt={product.imageAlt}
-          className="h-full w-full object-cover object-center transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
-        />
-      </div>
-
-      {/* Text Content */}
-      <div className="flex flex-1 flex-col justify-between p-6 sm:p-7 bg-[#123B68]">
-        <div>
-          <span className="inline-block text-[12px] font-bold tracking-[0.16em] text-[#FFFFFF]/70">
-            {product.id}
-          </span>
-          <h3 className="mt-2 text-[20px] sm:text-[22px] font-extrabold leading-[1.25] tracking-[-0.01em] text-[#FFFFFF]">
-            {product.title}
-          </h3>
-          <p className="mt-3 text-[15px] font-medium leading-[1.6] text-[#FFFFFF]/85">
-            {product.description}
-          </p>
-        </div>
-
-        <div className="mt-6 pt-4 border-t border-[#FFFFFF]/15">
-          <a
-            href={product.href}
-            className="inline-flex items-center gap-2 text-[14px] font-bold uppercase tracking-[0.06em] text-[#FFFFFF] transition-colors duration-200 hover:text-[#F5F8FC] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFFFFF] rounded"
-          >
-            <span>View Products</span>
-            <ArrowUpRight
-              className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-              strokeWidth={2.5}
-              aria-hidden="true"
-            />
-          </a>
-        </div>
-      </div>
-    </article>
-  )
-}
+const HOMEPAGE_PRODUCTS = PRODUCTS.slice(0, 6)
 
 export default function ProductsSection() {
-  const [card01, card02, card03, card04, card05, card06] = PRODUCTS
-
   return (
     <section
       id="products"
@@ -141,81 +32,64 @@ export default function ProductsSection() {
           </p>
         </div>
 
-        {/* Asymmetric 12-Column Bento Grid */}
-        <div className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-6 lg:gap-7">
-          {/* ROW 1: Card 01 (~60%) + Card 02 (~40%) */}
-          <div className="md:col-span-2 lg:col-span-7">
-            <ProductCard
-              product={card01}
-              imageHeightClass="h-64 sm:h-72 lg:h-80"
-            />
-          </div>
-          <div className="md:col-span-2 lg:col-span-5">
-            <ProductCard
-              product={card02}
-              imageHeightClass="h-64 sm:h-72 lg:h-80"
-            />
-          </div>
-
-          {/* ROW 2: Card 03 + Card 04 + Card 05 (Equal Medium Cards) */}
-          <div className="md:col-span-1 lg:col-span-4">
-            <ProductCard
-              product={card03}
-              imageHeightClass="h-56 sm:h-60"
-            />
-          </div>
-          <div className="md:col-span-1 lg:col-span-4">
-            <ProductCard
-              product={card04}
-              imageHeightClass="h-56 sm:h-60"
-            />
-          </div>
-          <div className="md:col-span-2 lg:col-span-4">
-            <ProductCard
-              product={card05}
-              imageHeightClass="h-56 sm:h-60"
-            />
-          </div>
-
-          {/* ROW 3: Card 06 (Full-Width Horizontal Featured Card) */}
-          <div className="md:col-span-2 lg:col-span-12">
-            <article className="group grid grid-cols-1 lg:grid-cols-12 overflow-hidden rounded-xl border border-[#FFFFFF]/20 bg-[#123B68] shadow-[0_8px_26px_rgba(18,59,104,0.22)] transition-all duration-300 hover:border-[#FFFFFF]/60 hover:shadow-[0_14px_34px_rgba(18,59,104,0.34)]">
-              {/* Left Text Column */}
-              <div className="order-2 lg:order-1 lg:col-span-5 flex flex-col justify-center p-6 sm:p-8 lg:p-10 bg-[#123B68]">
-                <span className="inline-block text-[12px] font-bold tracking-[0.16em] text-[#FFFFFF]/70">
-                  {card06.id}
+        {/* 6 Product Cards Grid (3 cols desktop, 2 cols tablet, 1 col mobile) */}
+        <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7 items-stretch">
+          {HOMEPAGE_PRODUCTS.map((product) => (
+            <Link
+              key={product.id}
+              to={`/products/${product.slug}`}
+              className="group flex h-full flex-col overflow-hidden rounded-xl border border-[#FFFFFF]/20 bg-[#123B68] shadow-[0_8px_26px_rgba(18,59,104,0.22)] transition-all duration-300 hover:-translate-y-1 hover:border-[#FFFFFF]/60 hover:shadow-[0_14px_34px_rgba(18,59,104,0.34)]"
+            >
+              <div className="relative h-56 w-full overflow-hidden bg-[#FFFFFF]">
+                <img
+                  src={product.image}
+                  alt={product.imageAlt}
+                  loading="lazy"
+                  className="h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
+                />
+                <span className="absolute top-3 left-3 rounded bg-[#07509A] px-2.5 py-1 text-[11px] font-extrabold tracking-[0.12em] text-[#FFFFFF]">
+                  {product.id}
                 </span>
-                <h3 className="mt-2 text-[22px] sm:text-[26px] lg:text-[28px] font-extrabold leading-[1.2] tracking-[-0.01em] text-[#FFFFFF]">
-                  {card06.title}
-                </h3>
-                <p className="mt-3.5 text-[15px] sm:text-[16px] font-medium leading-[1.65] text-[#FFFFFF]/85">
-                  {card06.description}
-                </p>
-                <div className="mt-7 pt-5 border-t border-[#FFFFFF]/15">
-                  <a
-                    href={card06.href}
-                    className="inline-flex items-center gap-2 text-[14px] font-bold uppercase tracking-[0.06em] text-[#FFFFFF] transition-colors duration-200 hover:text-[#F5F8FC] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFFFFF] rounded"
-                  >
-                    <span>View Products</span>
-                    <ArrowUpRight
-                      className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              </div>
+
+              <div className="flex flex-1 flex-col justify-between p-6">
+                <div>
+                  <h3 className="text-[21px] font-extrabold leading-[1.25] text-[#FFFFFF]">
+                    {product.name}
+                  </h3>
+                  <p className="mt-2.5 text-[14.5px] font-medium leading-[1.6] text-[#FFFFFF]/85">
+                    {product.shortDescription}
+                  </p>
+                </div>
+
+                <div className="mt-6 pt-4 border-t border-[#FFFFFF]/15">
+                  <span className="inline-flex items-center gap-2 text-[13px] font-bold uppercase tracking-[0.08em] text-[#FFFFFF] group-hover:underline underline-offset-4">
+                    <span>Explore Product</span>
+                    <ArrowRight
+                      className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
                       strokeWidth={2.5}
                       aria-hidden="true"
                     />
-                  </a>
+                  </span>
                 </div>
               </div>
+            </Link>
+          ))}
+        </div>
 
-              {/* Right Dedicated Image Column */}
-              <div className="order-1 lg:order-2 lg:col-span-7 flex items-center justify-center bg-[#FFFFFF] h-64 sm:h-72 lg:h-[320px] overflow-hidden">
-                <img
-                  src={card06.image}
-                  alt={card06.imageAlt}
-                  className="h-full w-full object-cover object-center transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
-                />
-              </div>
-            </article>
-          </div>
+        {/* Centered View All Products Button */}
+        <div className="mt-12 flex justify-center">
+          <Link
+            to="/products"
+            className="group inline-flex items-center justify-center gap-2.5 rounded-md bg-[#FFFFFF] px-8 py-4 text-[14.5px] font-extrabold uppercase tracking-[0.06em] text-[#07509A] shadow-[0_8px_24px_rgba(18,59,104,0.28)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#123B68] hover:text-[#FFFFFF] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFFFFF] focus-visible:ring-offset-2 focus-visible:ring-offset-[#07509A]"
+          >
+            <span>View All Products</span>
+            <ArrowRight
+              className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
+              strokeWidth={2.5}
+              aria-hidden="true"
+            />
+          </Link>
         </div>
       </div>
     </section>

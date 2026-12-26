@@ -111,7 +111,7 @@ export default function ContactPage() {
       {/* 1. HERO SECTION */}
       <section
         aria-labelledby="contact-hero-heading"
-        className="relative w-full bg-[#07509A] border-b-4 border-[#123B68] py-16 sm:py-20 lg:py-24 overflow-hidden"
+        className="relative w-full bg-[#07509A] border-b-4 border-[#123B68] py-24 sm:py-28 lg:py-36 overflow-hidden"
       >
         {/* Subtle Architectural Blueprint Grid */}
         <div
@@ -271,6 +271,26 @@ export default function ContactPage() {
                       className="inline-flex h-8 w-8 items-center justify-center rounded bg-[#F5F8FC] text-[#07509A] hover:bg-[#07509A] hover:text-[#FFFFFF] transition-colors"
                     >
                       {copiedKey === 'phone2' ? (
+                        <Check className="h-4 w-4" strokeWidth={2.5} />
+                      ) : (
+                        <Copy className="h-4 w-4" strokeWidth={2.2} />
+                      )}
+                    </button>
+                  </div>
+                  <div className="flex items-center justify-between gap-2">
+                    <a
+                      href="tel:+919728556398"
+                      className="text-[16px] font-extrabold text-[#123B68] hover:text-[#07509A]"
+                    >
+                      +91 9728556398
+                    </a>
+                    <button
+                      type="button"
+                      onClick={() => handleCopy('+91 9728556398', 'phone3')}
+                      aria-label="Copy +91 9728556398"
+                      className="inline-flex h-8 w-8 items-center justify-center rounded bg-[#F5F8FC] text-[#07509A] hover:bg-[#07509A] hover:text-[#FFFFFF] transition-colors"
+                    >
+                      {copiedKey === 'phone3' ? (
                         <Check className="h-4 w-4" strokeWidth={2.5} />
                       ) : (
                         <Copy className="h-4 w-4" strokeWidth={2.2} />

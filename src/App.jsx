@@ -18,6 +18,10 @@ import AboutPage from './pages/AboutPage'
 import ProductsPage from './pages/ProductsPage'   // ✅ NEW — imports the hero page
 import ProductDetailPage from './pages/ProductDetailPage'
 import ContactPage from './pages/ContactPage'
+import MaterialsPage from './pages/MaterialsPage'
+import MaterialDetailPage from './pages/MaterialDetailPage'
+import ProductMaterialDetailsPage from './pages/ProductMaterialDetailsPage'
+import GradeDetailsPage from './pages/GradeDetailsPage'
 
 function PageBanner({ label, title, description }) {
   return (
@@ -59,21 +63,6 @@ function HomePage() {
 }
 
 // ❌ REMOVED the inline ProductsPage() — it now lives in ./pages/ProductsPage.jsx
-
-function MaterialsPage() {
-  return (
-    <>
-      <PageBanner
-        label="MATERIAL CATALOG"
-        title="Materials"
-        description="Discover our ferrous and non-ferrous metal materials for diverse industrial requirements."
-      />
-      <MaterialsSection />
-      <IndustriesSection />
-      <CtaSection />
-    </>
-  )
-}
 
 function CertificatesPage() {
   return (
@@ -124,6 +113,14 @@ export default function App() {
             <Route path="/about" element={<AboutPage />} />
             <Route path="/products" element={<ProductsPage />} />
             <Route path="/products/:slug" element={<ProductDetailPage />} />
+            <Route
+              path="/products/:productSlug/:materialSlug"
+              element={<ProductMaterialDetailsPage />}
+            />
+            <Route
+              path="/products/:productSlug/:materialSlug/:gradeSlug"
+              element={<GradeDetailsPage />}
+            />
             <Route path="/materials" element={<MaterialsPage />} />
             <Route path="/certificates" element={<CertificatesPage />} />
             <Route path="/contact" element={<ContactPage />} />

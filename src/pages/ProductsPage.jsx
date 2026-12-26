@@ -1,15 +1,17 @@
 // src/pages/ProductsPage.jsx
 import { ArrowRight, Phone } from 'lucide-react'
+import { Link } from 'react-router-dom'
 import heroMain from '../assets/products-hero-main.jpg'
+import ctaBg from '../assets/about-warehouse.jpg'
 import ProductCatalogueSection from '../components/ProductCatalogueSection'
 
 const CATEGORY_HIGHLIGHTS = [
-    'Pipes & Pipe Fittings',
-    'Sheets & Plates',
+    'Rod & Bar',
+    'Sheet & Plate',
+    'Pipe',
     'Circles & Rings',
-    'Round Bars & Hex Bars',
-    'Nuts & Bolts',
-    'Filler Wires & Raw Materials',
+    'Fasteners',
+    'Buttweld Fittings & Flanges',
 ]
 
 function ProductsHero() {
@@ -168,7 +170,61 @@ export default function ProductsPage() {
         <>
             <ProductsHero />
             <ProductCatalogueSection />
-            {/* Future sections — product listing uses id="product-catalogue" */}
+            <section
+                aria-labelledby="products-cta-heading"
+                className="relative w-full border-t-[6px] border-[#FFFFFF] py-12 sm:py-14 lg:py-16 overflow-hidden bg-[#123B68]"
+            >
+                <img
+                    src={ctaBg}
+                    alt="Ranuja Metal Industries warehouse"
+                    className="absolute inset-0 h-full w-full object-cover object-center"
+                    aria-hidden="true"
+                />
+                <div
+                    className="absolute inset-0 bg-[#123B68]/75"
+                    aria-hidden="true"
+                />
+                <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                    <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
+                        <div className="max-w-2xl">
+                            <div className="inline-flex items-center gap-3">
+                                <span className="h-[3px] w-8 bg-[#FFFFFF]" aria-hidden="true" />
+                                <span className="text-[12.5px] font-bold uppercase tracking-[0.18em] text-[#FFFFFF]">
+                                    PRODUCT ENQUIRY
+                                </span>
+                            </div>
+                            <h2
+                                id="products-cta-heading"
+                                className="mt-3 text-[28px] sm:text-[34px] lg:text-[38px] font-extrabold uppercase leading-[1.12] tracking-[-0.02em] text-[#FFFFFF]"
+                            >
+                                LOOKING FOR THE RIGHT METAL PRODUCTS?
+                            </h2>
+                            <p className="mt-3 text-[15px] sm:text-[16px] font-medium leading-[1.6] text-[#FFFFFF]/90">
+                                Explore our extensive range of industrial metal products.
+                                Contact our team for product availability, specifications and
+                                enquiries.
+                            </p>
+                        </div>
+
+                        <div className="flex flex-col sm:flex-row lg:flex-col xl:flex-row shrink-0 items-stretch sm:items-center gap-3.5">
+                            <Link
+                                to="/contact"
+                                className="inline-flex items-center justify-center gap-2 rounded-md bg-[#07509A] px-6 py-3.5 text-[14px] font-bold uppercase tracking-[0.05em] text-[#FFFFFF] shadow-[0_8px_22px_rgba(7,80,154,0.35)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#FFFFFF] hover:text-[#123B68] whitespace-nowrap"
+                            >
+                                <span>Contact Us</span>
+                                <ArrowRight className="h-4 w-4" strokeWidth={2.5} aria-hidden="true" />
+                            </Link>
+                            <Link
+                                to="/contact"
+                                className="inline-flex items-center justify-center gap-2 rounded-md border-2 border-[#FFFFFF] bg-transparent px-6 py-3.5 text-[14px] font-bold uppercase tracking-[0.05em] text-[#FFFFFF] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#FFFFFF] hover:text-[#123B68] whitespace-nowrap"
+                            >
+                                <Phone className="h-4 w-4" strokeWidth={2.5} aria-hidden="true" />
+                                <span>Send An Enquiry</span>
+                            </Link>
+                        </div>
+                    </div>
+                </div>
+            </section>
         </>
     )
 }
