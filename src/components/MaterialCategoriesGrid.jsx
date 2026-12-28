@@ -1,17 +1,18 @@
 import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
+import { getProductSeoSlug } from '../data/products'
 import { getProductMaterialImage } from '../data/productMaterialImages'
-import imgStainless from '../assets/product-stainless.jpg'
-import imgCopper from '../assets/product-copper-brass.jpg'
-import imgBrass from '../assets/about-metals.jpg'
-import imgAluminium from '../assets/material-aluminium.jpg'
-import imgTitanium from '../assets/hero-stainless.jpg'
-import imgInconel from '../assets/hero-pipes.jpg'
-import imgMonel from '../assets/product-pipes.jpg'
-import imgCarbonSteel from '../assets/strengths-warehouse.jpg'
-import imgNickel from '../assets/product-sheets-circles.jpg'
-import imgAlloySteel from '../assets/hero-bars.jpg'
-import imgMildSteel from '../assets/product-bars-fasteners.jpg'
+import imgStainless from '../assets/images/materials/stainless-steel.jpg'
+import imgCopper from '../assets/images/materials/copper.jpg'
+import imgBrass from '../assets/images/materials/brass.jpg'
+import imgAluminium from '../assets/images/materials/aluminium.jpg'
+import imgTitanium from '../assets/images/materials/titanium.jpg'
+import imgInconel from '../assets/images/materials/inconel.jpg'
+import imgMonel from '../assets/images/materials/monel.jpg'
+import imgCarbonSteel from '../assets/images/materials/carbon-steel.jpg'
+import imgNickel from '../assets/images/materials/nickel.jpg'
+import imgAlloySteel from '../assets/images/materials/alloy-steel.jpg'
+import imgMildSteel from '../assets/images/materials/mild-steel.jpg'
 
 export const MATERIALS_LIST = [
   {
@@ -115,8 +116,27 @@ export const MATERIALS_LIST = [
   },
 ]
 
-export const getMaterialBySlug = (slug) =>
-  MATERIALS_LIST.find((m) => m.slug === slug)
+const MATERIAL_LOCATION_SUFFIX_RE = /-manufacturer-in-(haryana|gurugram|manesar)$/
+
+const MATERIAL_LOCATION_SUFFIXES = [
+  '-manufacturer-in-haryana',
+  '-manufacturer-in-gurugram',
+  '-manufacturer-in-manesar',
+]
+
+export const getMaterialSeoSlug = (slug) => {
+  if (!slug) return ''
+  const normalized = slug.replace(MATERIAL_LOCATION_SUFFIX_RE, '')
+  const index = MATERIALS_LIST.findIndex((m) => m.slug === normalized)
+  if (index === -1) return slug
+  return `${normalized}${MATERIAL_LOCATION_SUFFIXES[index % MATERIAL_LOCATION_SUFFIXES.length]}`
+}
+
+export const getMaterialBySlug = (slug) => {
+  if (!slug) return undefined
+  const normalized = slug.replace(MATERIAL_LOCATION_SUFFIX_RE, '')
+  return MATERIALS_LIST.find((m) => m.slug === normalized)
+}
 
 export default function MaterialCategoriesGrid({
   id = 'material-collection',
@@ -153,8 +173,8 @@ export default function MaterialCategoriesGrid({
         <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7 items-stretch">
           {MATERIALS_LIST.map((material) => {
             const targetPath = fromProduct
-              ? `/products/${fromProduct.slug}/${material.slug}`
-              : `/materials/${material.slug}`
+              ? `/products/${getProductSeoSlug(fromProduct.slug)}/${getMaterialSeoSlug(material.slug)}`
+              : `/materials/${getMaterialSeoSlug(material.slug)}`
             const cardImage = fromProduct
               ? getProductMaterialImage(fromProduct.slug, material.slug, material.image)
               : material.image

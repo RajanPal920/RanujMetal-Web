@@ -1,9 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowRight } from 'lucide-react'
-import materialStainless from '../assets/product-stainless.jpg'
-import materialCopper from '../assets/product-copper-brass.jpg'
-import materialBrass from '../assets/about-metals.jpg'
-import materialAluminium from '../assets/material-aluminium.jpg'
+import materialStainless from '../assets/images/materials/stainless-steel.jpg'
+import materialCopper from '../assets/images/materials/copper.jpg'
+import materialBrass from '../assets/images/materials/brass.jpg'
+import materialAluminium from '../assets/images/materials/aluminium.jpg'
 
 const MATERIALS = [
   {
@@ -68,23 +67,11 @@ function MaterialCard({ material }) {
         />
       </div>
 
-      {/* BOTTOM: Material Name & Button Only */}
-      <div className="flex flex-1 flex-col justify-between gap-4 pt-5 pb-1 px-1">
+      {/* BOTTOM: Material Name Only */}
+      <div className="flex flex-1 flex-col justify-center pt-5 pb-2 px-1">
         <h3 className="text-center text-[22px] sm:text-[24px] font-extrabold leading-[1.2] tracking-[-0.01em] text-[#FFFFFF]">
           {material.name}
         </h3>
-
-        <a
-          href={material.href}
-          className="group/btn inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#FFFFFF] px-5 py-3 text-[13px] sm:text-[14px] font-bold uppercase tracking-[0.06em] text-[#07509A] transition-colors duration-200 hover:bg-[#F5F8FC] hover:text-[#123B68] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFFFFF] focus-visible:ring-offset-2 focus-visible:ring-offset-[#07509A]"
-        >
-          <span>Explore Material</span>
-          <ArrowRight
-            className="h-4 w-4 transition-transform duration-200 group-hover/btn:translate-x-1"
-            strokeWidth={2.5}
-            aria-hidden="true"
-          />
-        </a>
       </div>
     </article>
   )

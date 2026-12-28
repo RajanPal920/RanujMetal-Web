@@ -1,6 +1,6 @@
 import { ArrowRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { PRODUCTS } from '../data/products'
+import { PRODUCTS, getProductSeoSlug } from '../data/products'
 
 const HOMEPAGE_PRODUCTS = PRODUCTS.slice(0, 6)
 
@@ -37,7 +37,7 @@ export default function ProductsSection() {
           {HOMEPAGE_PRODUCTS.map((product) => (
             <Link
               key={product.id}
-              to={`/products/${product.slug}`}
+              to={`/products/${getProductSeoSlug(product.slug)}`}
               className="group flex h-full flex-col overflow-hidden rounded-xl border border-[#FFFFFF]/20 bg-[#123B68] shadow-[0_8px_26px_rgba(18,59,104,0.22)] transition-all duration-300 hover:-translate-y-1 hover:border-[#FFFFFF]/60 hover:shadow-[0_14px_34px_rgba(18,59,104,0.34)]"
             >
               <div className="relative h-56 w-full overflow-hidden bg-[#FFFFFF]">

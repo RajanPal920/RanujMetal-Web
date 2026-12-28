@@ -3,7 +3,8 @@ import { Link, useParams } from 'react-router-dom'
 import { ArrowRight, CheckCircle2, ChevronRight, Layers, Phone } from 'lucide-react'
 import { getProductMaterialDetails } from '../data/productMaterialData'
 import { getProductMaterialImage } from '../data/productMaterialImages'
-import { getRelatedProducts, PRODUCTS } from '../data/products'
+import { getProductSeoSlug, getRelatedProducts, PRODUCTS } from '../data/products'
+import { getMaterialSeoSlug } from '../components/MaterialCategoriesGrid'
 import ctaBg from '../assets/about-warehouse.jpg'
 
 export default function ProductMaterialDetailsPage() {
@@ -75,7 +76,7 @@ export default function ProductMaterialDetailsPage() {
                 </li>
                 <li>
                   <Link
-                    to={`/products/${product.slug}`}
+                    to={`/products/${getProductSeoSlug(product.slug)}`}
                     className="hover:text-[#FFFFFF]"
                   >
                     {product.name}
@@ -190,7 +191,7 @@ export default function ProductMaterialDetailsPage() {
               {grades.map((grade) => (
                 <Link
                   key={grade.slug}
-                  to={`/products/${product.slug}/${material.slug}/${grade.slug}`}
+                  to={`/products/${getProductSeoSlug(product.slug)}/${getMaterialSeoSlug(material.slug)}/${grade.slug}`}
                   className="group flex flex-col justify-between rounded-xl border border-[#123B68] bg-[#123B68] p-3.5 sm:p-4 text-[#FFFFFF] shadow-[0_4px_14px_rgba(18,59,104,0.10)] transition-all duration-300 hover:-translate-y-1 hover:border-[#07509A] hover:bg-[#07509A]"
                 >
                   <div>
@@ -259,7 +260,7 @@ export default function ProductMaterialDetailsPage() {
                   return (
                     <li key={item.slug}>
                       <Link
-                        to={`/products/${item.slug}`}
+                        to={`/products/${getProductSeoSlug(item.slug)}`}
                         className={`flex items-center justify-between rounded-md px-3.5 py-2.5 text-[14px] font-bold transition-colors duration-150 ${
                           isCurrent
                             ? 'bg-[#07509A] text-[#FFFFFF]'
@@ -359,7 +360,7 @@ export default function ProductMaterialDetailsPage() {
               {relatedProducts.map((rel) => (
                 <Link
                   key={rel.slug}
-                  to={`/products/${rel.slug}/${material.slug}`}
+                  to={`/products/${getProductSeoSlug(rel.slug)}/${getMaterialSeoSlug(material.slug)}`}
                   className="group flex flex-col overflow-hidden rounded-xl border border-[#123B68] bg-[#123B68] shadow-[0_6px_20px_rgba(18,59,104,0.12)] transition-all duration-300 hover:-translate-y-1 hover:border-[#07509A] hover:bg-[#07509A]"
                 >
                   <div className="h-44 w-full overflow-hidden bg-[#FFFFFF]">

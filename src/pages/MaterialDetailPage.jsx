@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { Link, useLocation, useParams } from 'react-router-dom'
 import { ArrowLeft, ArrowRight, ChevronRight, Phone } from 'lucide-react'
 import { getProductsForMaterial } from '../data/productMaterialData'
+import { getProductSeoSlug } from '../data/products'
 import ctaBg from '../assets/about-warehouse.jpg'
 
 export default function MaterialDetailPage() {
@@ -110,7 +111,7 @@ export default function MaterialDetailPage() {
 
                 {fromProduct ? (
                   <Link
-                    to={`/products/${fromProduct.slug}`}
+                    to={`/products/${getProductSeoSlug(fromProduct.slug)}`}
                     className="inline-flex items-center justify-center gap-2 rounded-md border-2 border-[#FFFFFF] bg-transparent px-6 py-3.5 text-[14px] font-bold uppercase tracking-[0.05em] text-[#FFFFFF] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#FFFFFF] hover:text-[#123B68]"
                   >
                     <ArrowLeft className="h-4 w-4" strokeWidth={2.5} aria-hidden="true" />

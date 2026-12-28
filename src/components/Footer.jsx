@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { ArrowRight, Mail, MapPin, Phone } from 'lucide-react'
 import { WhatsAppIcon } from './FloatingContactButtons'
 import rmiLogo from '../assets/rmi-logo.png'
@@ -12,12 +13,15 @@ const QUICK_LINKS = [
 ]
 
 const PRODUCT_LINKS = [
-  { label: 'Stainless Steel Products', href: '#products' },
-  { label: 'Copper & Brass Products', href: '#products' },
-  { label: 'Aluminium Products', href: '#products' },
-  { label: 'Pipes & Pipe Fittings', href: '#products' },
-  { label: 'Sheets, Plates, Circles & Rings', href: '#products' },
-  { label: 'Bars, Fasteners & Filler Wires', href: '#products' },
+  { label: 'Rod & Bar', href: '/products/rod-bar-manufacturer-in-haryana' },
+  { label: 'Sheet & Plate', href: '/products/sheet-plate-manufacturer-in-gurugram' },
+  { label: 'Pipe', href: '/products/pipe-manufacturer-in-manesar' },
+  { label: 'Circles', href: '/products/circles-manufacturer-in-haryana' },
+  { label: 'Rings', href: '/products/rings-manufacturer-in-gurugram' },
+  { label: 'Fasteners', href: '/products/fasteners-manufacturer-in-manesar' },
+  { label: 'Buttweld Fittings', href: '/products/buttweld-fittings-manufacturer-in-haryana' },
+  { label: 'Flanges', href: '/products/flanges-manufacturer-in-gurugram' },
+  { label: 'Wire & Filler Wires', href: '/products/wire-filler-wires-manufacturer-in-manesar' },
 ]
 
 export default function Footer() {
@@ -92,8 +96,8 @@ export default function Footer() {
             <ul className="mt-5 space-y-3">
               {PRODUCT_LINKS.map((link) => (
                 <li key={link.label}>
-                  <a
-                    href={link.href}
+                  <Link
+                    to={link.href}
                     className="group inline-flex items-center gap-2 text-[14.5px] font-bold text-[#FFFFFF]/85 transition-colors duration-200 hover:text-[#FFFFFF]"
                   >
                     <ArrowRight
@@ -102,7 +106,7 @@ export default function Footer() {
                       aria-hidden="true"
                     />
                     <span>{link.label}</span>
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>

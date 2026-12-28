@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { ChevronDown, Menu, X } from 'lucide-react'
 import { Link, useLocation } from 'react-router-dom'
 import rmiLogo from '../assets/rmi-logo.png'
-import { PRODUCTS } from '../data/products'
+import { PRODUCTS, getProductSeoSlug } from '../data/products'
 
 const DROPDOWN_PRODUCTS = PRODUCTS
 
@@ -181,7 +181,7 @@ export default function Navbar() {
                                 {DROPDOWN_PRODUCTS.map((product) => (
                                   <li key={product.id}>
                                     <Link
-                                      to={`/products/${product.slug}`}
+                                      to={`/products/${getProductSeoSlug(product.slug)}`}
                                       onClick={() => setIsProductsOpen(false)}
                                       className="flex items-center gap-2 rounded-md px-3 py-2 text-[14px] font-bold text-[#FFFFFF] transition-colors duration-150 hover:bg-[#07509A]"
                                     >

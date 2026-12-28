@@ -1,5 +1,5 @@
-import { getProductBySlug, PRODUCTS } from './products'
-import { getMaterialBySlug } from '../components/MaterialCategoriesGrid'
+import { getProductBySlug, getProductSeoSlug, PRODUCTS } from './products'
+import { getMaterialBySlug, getMaterialSeoSlug } from '../components/MaterialCategoriesGrid'
 
 // ─────────────────────────────────────────────────────────────
 // PRODUCT META
@@ -511,8 +511,8 @@ export function getProductMaterialDetails(productSlug, materialSlug) {
   const material = getMaterialBySlug(materialSlug)
   if (!product || !material) return null
 
-  const meta = PRODUCT_META[productSlug] || PRODUCT_META['rod-bar']
-  const grades = getGradesForProduct(productSlug, materialSlug)
+  const meta = PRODUCT_META[product.slug] || PRODUCT_META['rod-bar']
+  const grades = getGradesForProduct(product.slug, material.slug)
 
   return {
     product,
@@ -536,7 +536,7 @@ export function getProductsForMaterial(materialSlug) {
   const products = PRODUCTS.map((product) => ({
     ...product,
     combinedName: `${material.name} ${product.name}`,
-    route: `/products/${product.slug}/${material.slug}`,
+    route: `/products/${getProductSeoSlug(product.slug)}/${getMaterialSeoSlug(material.slug)}`,
   }))
 
   return {

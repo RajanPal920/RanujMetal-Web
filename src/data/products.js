@@ -128,8 +128,27 @@ export const PRODUCTS = [
   },
 ]
 
-export const getProductBySlug = (slug) =>
-  PRODUCTS.find((p) => p.slug === slug)
+const LOCATION_SUFFIX_RE = /-manufacturer-in-(haryana|gurugram|manesar)$/
+
+const LOCATION_SUFFIXES = [
+  '-manufacturer-in-haryana',
+  '-manufacturer-in-gurugram',
+  '-manufacturer-in-manesar',
+]
+
+export const getProductSeoSlug = (slug) => {
+  if (!slug) return ''
+  const normalized = slug.replace(LOCATION_SUFFIX_RE, '')
+  const index = PRODUCTS.findIndex((p) => p.slug === normalized)
+  if (index === -1) return slug
+  return `${normalized}${LOCATION_SUFFIXES[index % LOCATION_SUFFIXES.length]}`
+}
+
+export const getProductBySlug = (slug) => {
+  if (!slug) return undefined
+  const normalized = slug.replace(LOCATION_SUFFIX_RE, '')
+  return PRODUCTS.find((p) => p.slug === normalized)
+}
 
 export const getRelatedProducts = (product) =>
   (product.related || [])

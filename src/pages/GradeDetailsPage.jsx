@@ -2,6 +2,8 @@ import { useEffect } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { ArrowLeft, ArrowRight, CheckCircle2, ChevronRight, Phone } from 'lucide-react'
 import { getGradeDetails } from '../data/productMaterialData'
+import { getProductSeoSlug } from '../data/products'
+import { getMaterialSeoSlug } from '../components/MaterialCategoriesGrid'
 import ctaBg from '../assets/about-warehouse.jpg'
 
 export default function GradeDetailsPage() {
@@ -77,7 +79,7 @@ export default function GradeDetailsPage() {
               </li>
               <li>
                 <Link
-                  to={`/products/${product.slug}`}
+                  to={`/products/${getProductSeoSlug(product.slug)}`}
                   className="hover:text-[#FFFFFF]"
                 >
                   {product.name}
@@ -88,7 +90,7 @@ export default function GradeDetailsPage() {
               </li>
               <li>
                 <Link
-                  to={`/products/${product.slug}/${material.slug}`}
+                  to={`/products/${getProductSeoSlug(product.slug)}/${getMaterialSeoSlug(material.slug)}`}
                   className="hover:text-[#FFFFFF]"
                 >
                   {material.name}
@@ -124,7 +126,7 @@ export default function GradeDetailsPage() {
                   <span>Enquire For {grade.name}</span>
                 </Link>
                 <Link
-                  to={`/products/${product.slug}/${material.slug}`}
+                  to={`/products/${getProductSeoSlug(product.slug)}/${getMaterialSeoSlug(material.slug)}`}
                   className="inline-flex items-center gap-2 rounded-md border-2 border-[#FFFFFF] px-6 py-3.5 text-[14px] font-bold uppercase text-[#FFFFFF] hover:bg-[#FFFFFF] hover:text-[#123B68] transition-colors"
                 >
                   <ArrowLeft className="h-4 w-4" strokeWidth={2.5} aria-hidden="true" />
@@ -238,7 +240,7 @@ export default function GradeDetailsPage() {
               {relatedGrades.map((rg) => (
                 <Link
                   key={rg.slug}
-                  to={`/products/${product.slug}/${material.slug}/${rg.slug}`}
+                  to={`/products/${getProductSeoSlug(product.slug)}/${getMaterialSeoSlug(material.slug)}/${rg.slug}`}
                   className="group flex flex-col justify-between rounded-xl border border-[#123B68] bg-[#123B68] p-6 text-[#FFFFFF] shadow-[0_6px_20px_rgba(18,59,104,0.12)] transition-all duration-300 hover:-translate-y-1 hover:border-[#07509A] hover:bg-[#07509A]"
                 >
                   <div>
