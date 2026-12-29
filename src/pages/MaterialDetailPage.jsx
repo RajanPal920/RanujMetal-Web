@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { Link, useLocation, useParams } from 'react-router-dom'
 import { ArrowLeft, ArrowRight, ChevronRight, Phone } from 'lucide-react'
 import { getProductsForMaterial } from '../data/productMaterialData'
+import { getProductMaterialImage } from '../data/productMaterialImages'
 import { getProductSeoSlug } from '../data/products'
 import ctaBg from '../assets/about-warehouse.jpg'
 
@@ -178,7 +179,7 @@ export default function MaterialDetailPage() {
               >
                 <div className="relative h-56 w-full overflow-hidden bg-[#FFFFFF]">
                   <img
-                    src={product.image}
+                    src={getProductMaterialImage(product.slug, material.slug, product.image)}
                     alt={product.combinedName}
                     loading="lazy"
                     className="h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"

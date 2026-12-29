@@ -3,6 +3,7 @@ import { ChevronDown, Menu, X } from 'lucide-react'
 import { Link, useLocation } from 'react-router-dom'
 import rmiLogo from '../assets/rmi-logo.png'
 import { PRODUCTS, getProductSeoSlug } from '../data/products'
+import { MATERIALS_LIST, getMaterialSeoSlug } from './MaterialCategoriesGrid'
 
 const DROPDOWN_PRODUCTS = PRODUCTS
 
@@ -252,15 +253,15 @@ export default function Navbar() {
                                 </Link>
                               </div>
                               <ul className="grid grid-cols-2 gap-1.5">
-                                {DROPDOWN_MATERIALS.map((mat) => (
-                                  <li key={mat}>
+                                {MATERIALS_LIST.map((mat) => (
+                                  <li key={mat.id}>
                                     <Link
-                                      to="/materials"
+                                      to={`/materials/${getMaterialSeoSlug(mat.slug)}`}
                                       onClick={() => setIsMaterialsOpen(false)}
                                       className="flex items-center gap-2 rounded-md px-3 py-2 text-[14px] font-bold text-[#FFFFFF] transition-colors duration-150 hover:bg-[#07509A]"
                                     >
                                       <span className="h-1.5 w-1.5 rounded-full bg-[#FFFFFF]/70 shrink-0" aria-hidden="true" />
-                                      <span>{mat}</span>
+                                      <span>{mat.name}</span>
                                     </Link>
                                   </li>
                                 ))}
@@ -404,11 +405,56 @@ export default function Navbar() {
                         {DROPDOWN_PRODUCTS.map((product) => (
                           <li key={product.id}>
                             <Link
-                              to={`/products/${product.slug}`}
+                              to={`/products/${getProductSeoSlug(product.slug)}`}
                               onClick={() => setIsMobileMenuOpen(false)}
                               className="block rounded px-3 py-2 text-[14px] font-semibold text-[#123B68]/85 hover:bg-[#F5F8FC] hover:text-[#07509A]"
                             >
                               {product.name}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </li>
+                )
+              }
+
+              if (item.hasMaterialsDropdown) {
+                return (
+                  <li key={item.label}>
+                    <div className="flex items-center justify-between">
+                      <Link
+                        to={item.href}
+                        onClick={() => setIsMobileMenuOpen(false)}
+                        className={`flex-1 rounded-md px-4 py-3 text-base font-bold ${isActive
+                          ? 'bg-[#F5F8FC] text-[#07509A] border-l-4 border-[#07509A]'
+                          : 'text-[#123B68] hover:bg-[#F5F8FC] hover:text-[#07509A] border-l-4 border-transparent'
+                          }`}
+                      >
+                        <span>{item.label}</span>
+                      </Link>
+                      <button
+                        type="button"
+                        onClick={() => setIsMobileMaterialsOpen((prev) => !prev)}
+                        aria-label="Toggle Materials Menu"
+                        aria-expanded={isMobileMaterialsOpen}
+                        className="p-3 text-[#123B68] hover:text-[#07509A]"
+                      >
+                        <ChevronDown
+                          className={`h-5 w-5 transition-transform duration-200 ${isMobileMaterialsOpen ? 'rotate-180' : ''}`}
+                        />
+                      </button>
+                    </div>
+                    {isMobileMaterialsOpen && (
+                      <ul className="mt-1 ml-4 border-l-2 border-[#07509A]/25 pl-3 space-y-1">
+                        {MATERIALS_LIST.map((mat) => (
+                          <li key={mat.id}>
+                            <Link
+                              to={`/materials/${getMaterialSeoSlug(mat.slug)}`}
+                              onClick={() => setIsMobileMenuOpen(false)}
+                              className="block rounded px-3 py-2 text-[14px] font-semibold text-[#123B68]/85 hover:bg-[#F5F8FC] hover:text-[#07509A]"
+                            >
+                              {mat.name}
                             </Link>
                           </li>
                         ))}

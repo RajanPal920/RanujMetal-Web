@@ -22,6 +22,7 @@ import MaterialsPage from './pages/MaterialsPage'
 import MaterialDetailPage from './pages/MaterialDetailPage'
 import ProductMaterialDetailsPage from './pages/ProductMaterialDetailsPage'
 import GradeDetailsPage from './pages/GradeDetailsPage'
+import CertificatesPage from './pages/CertificatesPage'
 
 function PageBanner({ label, title, description }) {
   return (
@@ -64,34 +65,7 @@ function HomePage() {
 
 // ❌ REMOVED the inline ProductsPage() — it now lives in ./pages/ProductsPage.jsx
 
-function CertificatesPage() {
-  return (
-    <>
-      <PageBanner
-        label="CERTIFICATIONS & QUALITY"
-        title="Certificates"
-        description="Official documentation and quality certificates for Ranuja Metal Industries."
-      />
-      <section className="w-full bg-[#F5F8FC] py-16 sm:py-20 lg:py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col items-center justify-center rounded-xl border-2 border-dashed border-[#123B68]/20 bg-[#FFFFFF] px-6 py-16 text-center shadow-[0_6px_20px_rgba(18,59,104,0.05)]">
-            <div className="flex h-16 w-16 items-center justify-center rounded-full bg-[#07509A] text-[#FFFFFF]">
-              <Award className="h-8 w-8" strokeWidth={2} aria-hidden="true" />
-            </div>
-            <h2 className="mt-5 text-[24px] font-extrabold text-[#123B68]">
-              Certificates Ready to Upload
-            </h2>
-            <p className="mt-2 max-w-lg text-[15px] font-medium leading-[1.65] text-[#123B68]/75">
-              Share your official company certificates (images or PDFs) to
-              display them here with full preview support.
-            </p>
-          </div>
-        </div>
-      </section>
-      <CtaSection />
-    </>
-  )
-}
+
 
 function ScrollToTopOnRouteChange() {
   const { pathname } = useLocation()
@@ -122,6 +96,7 @@ export default function App() {
               element={<GradeDetailsPage />}
             />
             <Route path="/materials" element={<MaterialsPage />} />
+            <Route path="/materials/:slug" element={<MaterialDetailPage />} />
             <Route path="/certificates" element={<CertificatesPage />} />
             <Route path="/contact" element={<ContactPage />} />
             <Route path="/quote" element={<ContactPage />} />
