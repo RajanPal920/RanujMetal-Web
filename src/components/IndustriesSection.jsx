@@ -6,6 +6,8 @@ import {
   Cog,
   Flame,
   FlaskConical,
+  Pill,
+  Utensils,
   Zap,
 } from 'lucide-react'
 import imgOilGas from '../assets/industry-oil-gas.jpg'
@@ -14,6 +16,8 @@ import imgAutomotive from '../assets/industry-automotive.jpg'
 import imgEngineering from '../assets/industry-engineering.jpg'
 import imgPower from '../assets/industry-power.jpg'
 import imgChemical from '../assets/industry-chemical.jpg'
+import imgFood from '../assets/industry-food.jpg'
+import imgPharma from '../assets/industry-pharma.jpg'
 
 const INDUSTRIES = [
   {
@@ -80,6 +84,28 @@ const INDUSTRIES = [
     image: imgChemical,
     imageAlt: 'Round bars, hex bars, and industrial metal stock for chemical and petrochemical applications',
     icon: FlaskConical,
+    href: '#industries',
+  },
+  {
+    id: '07',
+    name: 'Food & Dairy Industry',
+    description:
+      'Hygienic SS 304 and SS 316 sanitary pipes, TC clamps, reducers and fittings for food, beverage and dairy processing.',
+    materials: 'SS 304 / SS 316 TC Clamps, Reducers & Pipes',
+    image: imgFood,
+    imageAlt: 'Sanitary stainless steel 304 and 316 pipes for food and dairy processing',
+    icon: Utensils,
+    href: '#industries',
+  },
+  {
+    id: '08',
+    name: 'Pharmaceutical & Medicine',
+    description:
+      'Corrosion-resistant SS 316 and SS 316L hygienic tubing, TC clamps, reducers and fittings for pharmaceutical plants.',
+    materials: 'SS 316 / SS 316L Pipes, TC Clamps & Fittings',
+    image: imgPharma,
+    imageAlt: 'Stainless steel 316 hygienic piping for pharmaceutical and medicine manufacturing',
+    icon: Pill,
     href: '#industries',
   },
 ]

@@ -92,10 +92,10 @@ export const PRODUCTS = [
     name: 'Buttweld Fittings',
     slug: 'buttweld-fittings',
     shortDescription:
-      'Precision elbows, tees, reducers, stub ends and caps for industrial piping networks.',
+      'SS 304 & SS 316 reducers, TC clamps, elbows, tees, stub ends and caps for industrial piping networks.',
     intro:
-      'Industrial butt-weld pipe fittings including elbows, tees, reducers and end caps for seamless pipeline connections.',
-    confirmedItems: ['Elbows & Tees', 'Reducers & Caps', 'Pipe Fittings'],
+      'Industrial SS 304 and SS 316 butt-weld pipe fittings including reducers, TC clamps, elbows, tees and end caps for seamless pipeline connections.',
+    confirmedItems: ['SS 304 / SS 316 Reducers', 'TC Clamps', 'Elbows & Tees'],
     image: imgButtweldFittings,
     imageAlt: 'Elbows, tees, reducers and butt-weld fittings',
     related: ['pipe', 'flanges', 'fasteners'],
