@@ -130,14 +130,14 @@ export default function HeroSlider() {
               style={{ animation: 'rmiSlideUp 0.45s cubic-bezier(0.22,1,0.36,1) both' }}
             >
               <span className="h-[3px] w-8 bg-[#07509A]" aria-hidden="true" />
-              <span className="text-[12px] sm:text-[13px] font-bold uppercase tracking-[0.18em] text-[#07509A]">
+              <span className="text-[12px] sm:text-[13px] font-bold uppercase tracking-[0.18em] text-white">
                 {activeSlide.label}
               </span>
             </div>
 
             {/* Big Bold Heading */}
             <h1
-              className="text-[30px] sm:text-[38px] md:text-[42px] lg:text-[44px] xl:text-[52px] font-extrabold uppercase leading-[1.08] tracking-[-0.015em] text-[#123B68]"
+              className="text-[30px] sm:text-[38px] md:text-[42px] lg:text-[44px] xl:text-[52px] font-extrabold uppercase leading-[1.08] tracking-[-0.015em] text-white"
               style={{ animation: 'rmiSlideUp 0.55s cubic-bezier(0.22,1,0.36,1) 0.06s both' }}
             >
               {activeSlide.heading}
@@ -145,7 +145,7 @@ export default function HeroSlider() {
 
             {/* Description */}
             <p
-              className="mt-4 max-w-lg text-[15px] sm:text-[16px] xl:text-[17px] font-medium leading-[1.6] text-[#123B68]/80"
+              className="mt-4 max-w-lg text-[15px] sm:text-[16px] xl:text-[17px] font-medium leading-[1.6] text-[#FFFFFF]"
               style={{ animation: 'rmiSlideUp 0.6s cubic-bezier(0.22,1,0.36,1) 0.12s both' }}
             >
               {activeSlide.description}
@@ -217,8 +217,8 @@ export default function HeroSlider() {
                   >
                     <span
                       className={`text-[12px] sm:text-[13px] font-bold tracking-[0.08em] transition-colors duration-200 ${isActive
-                        ? 'text-[#07509A]'
-                        : 'text-[#123B68]/45 group-hover:text-[#123B68]'
+                        ? 'text-[#FFFFFF]'
+                        : 'text-[#FFFFFF]/60 group-hover:text-[#FFFFFF]'
                         }`}
                     >
                       {slide.id}
