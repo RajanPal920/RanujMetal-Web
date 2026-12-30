@@ -113,15 +113,15 @@ export default function HeroSlider() {
     <section
       aria-label="Ranuja Metal Industries Featured Highlights"
       aria-roledescription="carousel"
-      className="relative w-full bg-[#FFFFFF] border-b border-[#123B68]/10 overflow-hidden"
+      className="relative w-full bg-[#123B68] border-b border-[#07509A] overflow-hidden"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
     >
       <div className="grid grid-cols-1 lg:grid-cols-12 min-h-[600px] lg:h-[660px] xl:h-[675px]">
-        {/* LEFT PANEL: Crisp White Content Area (Zero Overlay Conflict) */}
-        <div className="order-2 lg:order-1 lg:col-span-5 flex flex-col justify-between bg-[#FFFFFF] px-5 sm:px-8 lg:pl-10 xl:pl-16 lg:pr-8 py-8 sm:py-10 lg:py-12">
+        {/* LEFT PANEL: Dark Blue Content Area */}
+        <div className="order-2 lg:order-1 lg:col-span-5 flex flex-col justify-between bg-[#123B68] px-5 sm:px-8 lg:pl-10 xl:pl-16 lg:pr-8 py-8 sm:py-10 lg:py-12">
           {/* Animated Slide Content */}
           <div key={activeSlide.id} className="my-auto">
             {/* Label */}
@@ -177,7 +177,7 @@ export default function HeroSlider() {
             >
               <a
                 href={activeSlide.primaryCta.href}
-                className="group inline-flex items-center justify-center gap-2 rounded-md bg-[#07509A] px-6 py-3.5 text-[15px] font-bold tracking-[0.01em] text-[#FFFFFF] transition-colors duration-200 hover:bg-[#123B68] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#07509A] focus-visible:ring-offset-2 whitespace-nowrap"
+                className="group inline-flex items-center justify-center gap-2 rounded-md bg-[#FFFFFF] px-6 py-3.5 text-[15px] font-bold tracking-[0.01em] text-[#07509A] transition-colors duration-200 hover:bg-[#123B68] hover:text-[#FFFFFF] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFFFFF] focus-visible:ring-offset-2 whitespace-nowrap"
               >
                 <span>{activeSlide.primaryCta.label}</span>
                 <ArrowRight
@@ -188,7 +188,7 @@ export default function HeroSlider() {
               </a>
               <a
                 href={activeSlide.secondaryCta.href}
-                className="inline-flex items-center justify-center rounded-md border-2 border-[#123B68] bg-[#FFFFFF] px-6 py-3.5 text-[15px] font-bold tracking-[0.01em] text-[#123B68] transition-colors duration-200 hover:bg-[#123B68] hover:text-[#FFFFFF] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#07509A] focus-visible:ring-offset-2 whitespace-nowrap"
+                className="inline-flex items-center justify-center rounded-md border-2 border-[#FFFFFF] bg-transparent px-6 py-3.5 text-[15px] font-bold tracking-[0.01em] text-[#FFFFFF] transition-colors duration-200 hover:bg-[#FFFFFF] hover:text-[#07509A] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFFFFF] focus-visible:ring-offset-2 whitespace-nowrap"
               >
                 {activeSlide.secondaryCta.label}
               </a>

@@ -26,11 +26,11 @@ function MarqueeTrack({ ariaHidden = false }) {
           key={item}
           className="flex shrink-0 items-center"
         >
-          <span className="whitespace-nowrap px-5 sm:px-6 md:px-7 lg:px-8 text-[17px] sm:text-[18px] md:text-[21px] lg:text-[25px] font-bold uppercase tracking-[0.06em] text-[#FFFFFF]">
+          <span className="whitespace-nowrap px-5 sm:px-6 md:px-7 lg:px-8 text-[17px] sm:text-[18px] md:text-[21px] lg:text-[25px] font-bold uppercase tracking-[0.06em] text-[#123B68]">
             {item}
           </span>
           <span
-            className="h-2.5 w-2.5 sm:h-3 sm:w-3 shrink-0 rotate-45 bg-[#07509A] border border-[#FFFFFF]/30"
+            className="h-2.5 w-2.5 sm:h-3 sm:w-3 shrink-0 rotate-45 bg-[#07509A]"
             aria-hidden="true"
           />
         </div>
@@ -43,7 +43,7 @@ export default function MarqueeSection() {
   return (
     <section
       aria-label="Ranuja Metal Industries Product Range Ticker"
-      className="group relative w-full overflow-hidden bg-[#123B68] border-y-2 border-[#07509A] py-5 sm:py-6 md:py-7"
+      className="group relative w-full overflow-hidden bg-[#FFFFFF] border-y-2 border-[#07509A] py-5 sm:py-6 md:py-7"
     >
       <div className="flex w-max rmi-marquee-ltr group-hover:[animation-play-state:paused] motion-reduce:[animation:none]">
         <MarqueeTrack />
