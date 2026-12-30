@@ -135,6 +135,12 @@ export default function Footer() {
                   >
                     +91 9649253077
                   </a>
+                  <a
+                    href="tel:+919728556398"
+                    className="text-[14.5px] font-bold text-[#FFFFFF] transition-colors duration-200 hover:text-[#F5F8FC] hover:underline underline-offset-4"
+                  >
+                    +91 9728556398
+                  </a>
                 </div>
               </div>
 

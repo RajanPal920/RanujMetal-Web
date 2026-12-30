@@ -17,8 +17,10 @@ import contactHeroImg from '../assets/contact-hero-support.jpg'
 
 const MAP_QUERY =
   'Plot No 432, Banipur Chowk, Bawal Rewari Road, Bawal Industrial Model Town, Bawal, Haryana, India'
+'Plot no 432 banipur chowk bawal rewari road bawal industrial modal town bawal, Pin 123501'
 const MAP_DIRECTIONS_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(MAP_QUERY)}`
-const MAP_EMBED_URL = `https://maps.google.com/maps?q=${encodeURIComponent(MAP_QUERY)}&t=&z=15&ie=UTF8&iwloc=&output=embed`
+const MAP_EMBED_URL =
+  'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3520.0697636080163!2d76.5904831!3d28.083414800000003!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390d53afa9701c23%3A0x2ab9a3ab79004f70!2sRanuja%20Metal%20Industries!5e0!3m2!1sen!2sin!4v1798616313090!5m2!1sen!2sin'
 
 export default function ContactPage() {
   const [copiedKey, setCopiedKey] = useState(null)
@@ -342,6 +344,7 @@ export default function ContactPage() {
                 <p className="mt-2.5 text-[14px] font-bold leading-[1.6] text-[#123B68]">
                   Plot No. 432, Banipur Chowk, Bawal Rewari Road, Bawal
                   Industrial Model Town, Bawal, Haryana.
+                  Pin - 123501
                 </p>
               </div>
               <div className="mt-6 pt-4 border-t border-[#123B68]/10">
