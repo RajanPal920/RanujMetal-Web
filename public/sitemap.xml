@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://ranujametalindustries.com/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://ranujametalindustries.com/about</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ranujametalindustries.com/products</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://ranujametalindustries.com/materials</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://ranujametalindustries.com/certificates</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ranujametalindustries.com/contact</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <!-- Product Category Pages -->
+  <url><loc>https://ranujametalindustries.com/products/rod-bar-manufacturer-in-haryana</loc><priority>0.8</priority></url>
+  <url><loc>https://ranujametalindustries.com/products/sheet-plate-manufacturer-in-gurugram</loc><priority>0.8</priority></url>
+  <url><loc>https://ranujametalindustries.com/products/pipe-manufacturer-in-manesar</loc><priority>0.8</priority></url>
+  <url><loc>https://ranujametalindustries.com/products/circles-manufacturer-in-haryana</loc><priority>0.8</priority></url>
+  <url><loc>https://ranujametalindustries.com/products/rings-manufacturer-in-gurugram</loc><priority>0.8</priority></url>
+  <url><loc>https://ranujametalindustries.com/products/fasteners-manufacturer-in-manesar</loc><priority>0.8</priority></url>
+  <url><loc>https://ranujametalindustries.com/products/buttweld-fittings-manufacturer-in-haryana</loc><priority>0.8</priority></url>
+  <url><loc>https://ranujametalindustries.com/products/flanges-manufacturer-in-gurugram</loc><priority>0.8</priority></url>
+  <url><loc>https://ranujametalindustries.com/products/wire-filler-wires-manufacturer-in-manesar</loc><priority>0.8</priority></url>
+  <!-- Material Category Pages -->
+  <url><loc>https://ranujametalindustries.com/materials/stainless-steel-manufacturer-in-haryana</loc><priority>0.8</priority></url>
+  <url><loc>https://ranujametalindustries.com/materials/copper-manufacturer-in-gurugram</loc><priority>0.8</priority></url>
+  <url><loc>https://ranujametalindustries.com/materials/brass-manufacturer-in-manesar</loc><priority>0.8</priority></url>
+  <url><loc>https://ranujametalindustries.com/materials/aluminium-manufacturer-in-haryana</loc><priority>0.8</priority></url>
+  <url><loc>https://ranujametalindustries.com/materials/titanium-manufacturer-in-gurugram</loc><priority>0.8</priority></url>
+  <url><loc>https://ranujametalindustries.com/materials/inconel-manufacturer-in-manesar</loc><priority>0.8</priority></url>
+  <url><loc>https://ranujametalindustries.com/materials/monel-manufacturer-in-haryana</loc><priority>0.8</priority></url>
+  <url><loc>https://ranujametalindustries.com/materials/carbon-steel-manufacturer-in-gurugram</loc><priority>0.8</priority></url>
+  <url><loc>https://ranujametalindustries.com/materials/nickel-manufacturer-in-manesar</loc><priority>0.8</priority></url>
+  <url><loc>https://ranujametalindustries.com/materials/alloy-steel-manufacturer-in-haryana</loc><priority>0.8</priority></url>
+  <url><loc>https://ranujametalindustries.com/materials/mild-steel-manufacturer-in-gurugram</loc><priority>0.8</priority></url>
+</urlset>

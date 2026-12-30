@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
+import { ORGANIZATION_SCHEMA, SITE_URL, updatePageSeo } from './utils/seo'
 import { Award } from 'lucide-react'
 
 import Navbar from './components/Navbar'
@@ -48,6 +49,26 @@ function PageBanner({ label, title, description }) {
 }
 
 function HomePage() {
+  useEffect(() => {
+    updatePageSeo({
+      title: 'Ranuja Metal Industries | Metal & Stainless Steel Supplier in India',
+      description:
+        'Ranuja Metal Industries is a Ferrous and Non-Ferrous Metal Supplier in India, Stainless Steel Supplier in Manesar, SS 304 Supplier in Gurugram, Metal Stockist in Haryana, and Industrial Pipe Fittings Supplier.',
+      keywords:
+        'Stainless Steel Supplier in Manesar, SS 304 Supplier in Gurugram, Metal Stockist in Haryana, Ferrous and Non-Ferrous Metal Supplier in India, Industrial Pipe Fittings Supplier, Ranuja Metal Industries',
+      path: '/',
+      jsonLd: [
+        ORGANIZATION_SCHEMA,
+        {
+          '@context': 'https://schema.org',
+          '@type': 'WebSite',
+          name: 'Ranuja Metal Industries',
+          url: SITE_URL,
+        },
+      ],
+    })
+  }, [])
+
   return (
     <>
       <HeroSlider />

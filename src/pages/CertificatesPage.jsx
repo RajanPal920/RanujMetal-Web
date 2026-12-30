@@ -13,20 +13,19 @@ import {
   Phone,
   ShieldCheck,
 } from 'lucide-react'
+import { updatePageSeo } from '../utils/seo'
 import heroImage from '../assets/certificates-hero.jpg'
 import ctaBg from '../assets/about-warehouse.jpg'
 import udyamPdf from '../assets/udyam-certificate.pdf.pdf'
 
 export default function CertificatesPage() {
   useEffect(() => {
-    document.title = 'Certificates | Ranuja Metal Industries'
-    const metaDesc = document.querySelector('meta[name="description"]')
-    if (metaDesc) {
-      metaDesc.setAttribute(
-        'content',
-        'Official Udyam Registration Certificate (UDYAM-HR-05-0100530) and verified company documentation for Ranuja Metal Industries, IMT Manesar, Gurugram.'
-      )
-    }
+    updatePageSeo({
+      title: 'Certificates | Ranuja Metal Industries',
+      description:
+        'View the official Udyam Registration Certificate (UDYAM-HR-05-0100530) and verified company documentation of Ranuja Metal Industries, IMT Manesar, Gurugram.',
+      path: '/certificates',
+    })
   }, [])
 
   return (

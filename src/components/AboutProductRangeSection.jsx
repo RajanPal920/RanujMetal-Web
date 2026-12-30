@@ -63,11 +63,10 @@ function ProductList({ items, light = false }) {
       {items.map((item) => (
         <li
           key={item}
-          className={`inline-flex items-center rounded border px-2.5 py-1 text-[12px] font-bold tracking-[0.01em] ${
-            light
-              ? 'border-[#FFFFFF]/25 bg-[#FFFFFF]/10 text-[#FFFFFF]'
-              : 'border-[#123B68]/15 bg-[#FFFFFF] text-[#123B68]'
-          }`}
+          className={`inline-flex items-center rounded border px-2.5 py-1 text-[12px] font-bold tracking-[0.01em] ${light
+            ? 'border-[#FFFFFF]/25 bg-[#FFFFFF]/10 text-[#FFFFFF]'
+            : 'border-[#123B68]/15 bg-[#FFFFFF] text-[#123B68]'
+            }`}
         >
           {item}
         </li>
@@ -80,11 +79,10 @@ function ExploreLink({ light = false }) {
   return (
     <a
       href="/products"
-      className={`group/link inline-flex items-center gap-2 text-[13px] font-bold uppercase tracking-[0.08em] transition-colors duration-200 ${
-        light
-          ? 'text-[#FFFFFF] hover:text-[#F5F8FC]'
-          : 'text-[#07509A] hover:text-[#123B68]'
-      }`}
+      className={`group/link inline-flex items-center gap-2 text-[13px] font-bold uppercase tracking-[0.08em] transition-colors duration-200 ${light
+        ? 'text-[#FFFFFF] hover:text-[#F5F8FC]'
+        : 'text-[#07509A] hover:text-[#123B68]'
+        }`}
     >
       <span>Explore Range</span>
       <ArrowRight
@@ -189,7 +187,7 @@ export default function AboutProductRangeSection() {
           </article>
 
           {/* ROW 2: Panel 03 (Crisp White Bordered) */}
-          <article className="md:col-span-1 lg:col-span-4 group flex flex-col overflow-hidden rounded-lg border-2 border-[#123B68]/15 bg-[#FFFFFF]">
+          <article className="md:col-span-1 lg:col-span-4 group flex flex-col overflow-hidden rounded-lg  bg-sky-800 border border-gray-600">
             <div className="flex h-48 w-full items-center justify-center bg-[#FFFFFF] border-b border-[#123B68]/8 overflow-hidden">
               <img
                 src={c3.image}
@@ -197,24 +195,24 @@ export default function AboutProductRangeSection() {
                 className="h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
               />
             </div>
-            <div className="flex flex-1 flex-col justify-between p-6">
+            <div className="flex flex-1 flex-col justify-between  p-6">
               <div>
-                <span className="text-[12px] font-extrabold tracking-[0.18em] text-[#07509A]">
+                <span className="text-[12px] font-extrabold tracking-[0.18em] text-[#FFFFFF]">
                   {c3.number}
                 </span>
-                <h3 className="mt-1.5 text-[20px] font-extrabold leading-[1.25] text-[#123B68]">
+                <h3 className="mt-1.5 text-[20px] font-extrabold leading-[1.25] text-[#FFFFFF]">
                   {c3.title}
                 </h3>
                 <ProductList items={c3.items} />
               </div>
-              <div className="mt-5 pt-4 border-t border-[#123B68]/10">
-                <ExploreLink />
+              <div className="mt-5 pt-4 border-t border-[#FFFFFF]">
+                <ExploreLink light />
               </div>
             </div>
           </article>
 
           {/* ROW 2: Panel 04 (Primary Blue Accent Panel) */}
-          <article className="md:col-span-1 lg:col-span-4 group flex flex-col overflow-hidden rounded-lg border border-[#07509A] bg-[#07509A]">
+          <article className="md:col-span-1 lg:col-span-4 group flex flex-col overflow-hidden rounded-lg border border-[#07509A] bg-[#123B68]">
             <div className="flex flex-1 flex-col justify-between p-6">
               <div>
                 <span className="text-[12px] font-extrabold tracking-[0.18em] text-[#FFFFFF]/75">
@@ -239,7 +237,7 @@ export default function AboutProductRangeSection() {
           </article>
 
           {/* ROW 2: Panel 05 (Light Surface Card) */}
-          <article className="md:col-span-2 lg:col-span-4 group flex flex-col overflow-hidden rounded-lg border border-[#123B68]/15 bg-[#F5F8FC]">
+          <article className="md:col-span-2 lg:col-span-4 group flex flex-col overflow-hidden rounded-lg  bg-sky-800 border border-gray-600">
             <div className="flex h-48 w-full items-center justify-center bg-[#FFFFFF] border-b border-[#123B68]/10 overflow-hidden">
               <img
                 src={c5.image}
@@ -249,23 +247,23 @@ export default function AboutProductRangeSection() {
             </div>
             <div className="flex flex-1 flex-col justify-between p-6">
               <div>
-                <span className="text-[12px] font-extrabold tracking-[0.18em] text-[#07509A]">
+                <span className="text-[12px] font-extrabold tracking-[0.18em] text-[#FFFFFF]">
                   {c5.number}
                 </span>
-                <h3 className="mt-1.5 text-[20px] font-extrabold leading-[1.25] text-[#123B68]">
+                <h3 className="mt-1.5 text-[20px] font-extrabold leading-[1.25] text-[#FFFFFF]">
                   {c5.title}
                 </h3>
                 <ProductList items={c5.items} />
               </div>
-              <div className="mt-5 pt-4 border-t border-[#123B68]/10">
-                <ExploreLink />
+              <div className="mt-5 pt-4 border-t border-[#FFFFFF]">
+                <ExploreLink light />
               </div>
             </div>
           </article>
 
           {/* ROW 3: Panel 06 (Full-Width Horizontal Showcase) */}
           <article className="md:col-span-2 lg:col-span-12 group grid grid-cols-1 lg:grid-cols-12 overflow-hidden rounded-lg border border-[#123B68] bg-[#123B68]">
-            <div className="lg:col-span-7 flex items-center justify-center bg-[#FFFFFF] h-60 sm:h-72 lg:h-[300px] overflow-hidden">
+            <div className="lg:col-span-7 flex items-center justify-center bg-[#FFFFFF] h-60 sm:h-72 lg:h-[350px] overflow-hidden">
               <img
                 src={c6.image}
                 alt={c6.imageAlt}
@@ -288,7 +286,7 @@ export default function AboutProductRangeSection() {
             </div>
           </article>
         </div>
-      </div>
-    </section>
+      </div >
+    </section >
   )
 }
