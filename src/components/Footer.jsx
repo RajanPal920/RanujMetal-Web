@@ -135,12 +135,6 @@ export default function Footer() {
                   >
                     +91 9649253077
                   </a>
-                  <a
-                    href="tel:+919829597388"
-                    className="text-[14.5px] font-bold text-[#FFFFFF] transition-colors duration-200 hover:text-[#F5F8FC] hover:underline underline-offset-4"
-                  >
-                    +91 9829597388
-                  </a>
                 </div>
               </div>
 
@@ -163,8 +157,8 @@ export default function Footer() {
                   <MapPin className="h-4 w-4" strokeWidth={2.25} aria-hidden="true" />
                 </span>
                 <p className="text-[13.5px] font-semibold leading-[1.55] text-[#FFFFFF]/85">
-                  AS A Shop, Ground Floor, NH 8, IMT Chowk, Manesar, Behind
-                  Haryana Hardware, District Gurugram, Haryana – 122052.
+                  Plot No. 432, Banipur Chowk, Bawal Rewari Road, Bawal
+                  Industrial Model Town, Bawal, Haryana
                 </p>
               </div>
             </div>

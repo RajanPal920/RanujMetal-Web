@@ -7,14 +7,14 @@ export const ORGANIZATION_SCHEMA = {
   name: 'Ranuja Metal Industries',
   url: SITE_URL,
   email: 'ranujametalsindustries@gmail.com',
-  telephone: ['+91-9649253077', '+91-9829597388'],
+  telephone: ['+91-9649253077'],
   address: {
     '@type': 'PostalAddress',
     streetAddress:
-      'AS A Shop, Ground Floor, NH 8, IMT Chowk, Manesar, Behind Haryana Hardware',
-    addressLocality: 'Manesar, Gurugram',
+      'Plot No. 432, Banipur Chowk, Bawal Rewari Road, Bawal Industrial Model Town',
+    addressLocality: 'Bawal, Rewari',
     addressRegion: 'Haryana',
-    postalCode: '122052',
+    postalCode: '123501',
     addressCountry: 'IN',
   },
 }

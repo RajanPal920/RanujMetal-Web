@@ -16,7 +16,7 @@ import { WhatsAppIcon } from '../components/FloatingContactButtons'
 import contactHeroImg from '../assets/contact-hero-support.jpg'
 
 const MAP_QUERY =
-  'IMT Chowk, NH 8, Manesar, Gurugram, Haryana 122052, India'
+  'Plot No 432, Banipur Chowk, Bawal Rewari Road, Bawal Industrial Model Town, Bawal, Haryana, India'
 const MAP_DIRECTIONS_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(MAP_QUERY)}`
 const MAP_EMBED_URL = `https://maps.google.com/maps?q=${encodeURIComponent(MAP_QUERY)}&t=&z=15&ie=UTF8&iwloc=&output=embed`
 
@@ -260,26 +260,6 @@ export default function ContactPage() {
                   </div>
                   <div className="flex items-center justify-between gap-2">
                     <a
-                      href="tel:+919829597388"
-                      className="text-[16px] font-extrabold text-[#123B68] hover:text-[#07509A]"
-                    >
-                      +91 9829597388
-                    </a>
-                    <button
-                      type="button"
-                      onClick={() => handleCopy('+91 9829597388', 'phone2')}
-                      aria-label="Copy +91 9829597388"
-                      className="inline-flex h-8 w-8 items-center justify-center rounded bg-[#F5F8FC] text-[#07509A] hover:bg-[#07509A] hover:text-[#FFFFFF] transition-colors"
-                    >
-                      {copiedKey === 'phone2' ? (
-                        <Check className="h-4 w-4" strokeWidth={2.5} />
-                      ) : (
-                        <Copy className="h-4 w-4" strokeWidth={2.2} />
-                      )}
-                    </button>
-                  </div>
-                  <div className="flex items-center justify-between gap-2">
-                    <a
                       href="tel:+919728556398"
                       className="text-[16px] font-extrabold text-[#123B68] hover:text-[#07509A]"
                     >
@@ -360,8 +340,8 @@ export default function ContactPage() {
                   OFFICE ADDRESS
                 </p>
                 <p className="mt-2.5 text-[14px] font-bold leading-[1.6] text-[#123B68]">
-                  Shop, Ground Floor, NH 8, IMT Chowk, Manesar, Behind Haryana,
-                  Hardwar, District Gurugram, Haryana - 122052.
+                  Plot No. 432, Banipur Chowk, Bawal Rewari Road, Bawal
+                  Industrial Model Town, Bawal, Haryana.
                 </p>
               </div>
               <div className="mt-6 pt-4 border-t border-[#123B68]/10">

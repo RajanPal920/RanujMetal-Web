@@ -7,7 +7,7 @@ const HIGHLIGHTS = [
   {
     id: '01',
     title: 'FERROUS METALS',
-    description: 'Stainless steel SS 202, 304 and 410.',
+    description: 'Stainless steel SS 202, 304, 316, 316L, 410 etc.',
     icon: ShieldCheck,
   },
   {
@@ -135,7 +135,7 @@ export default function AboutSection() {
               <p>
                 Our product range encompasses stainless steel grades{' '}
                 <strong className="font-bold text-[#123B68]">
-                  SS 202, SS 304 and SS 410
+                  SS 202, 304, 316, 316L, 410 etc.
                 </strong>
                 , alongside{' '}
                 <strong className="font-bold text-[#123B68]">
@@ -155,7 +155,7 @@ export default function AboutSection() {
                 aria-hidden="true"
               />
               <p className="text-[14px] sm:text-[15px] font-bold text-[#123B68]">
-                IMT Chowk, Manesar, Gurugram, Haryana – 122052
+                Plot No. 432, Banipur Chowk, Bawal Rewari Road, IMT Bawal, Haryana
               </p>
             </div>
 
