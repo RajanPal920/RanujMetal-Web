@@ -1,4 +1,6 @@
+import { useEffect } from 'react'
 import { ArrowRight, MapPin } from 'lucide-react'
+import { updatePageSeo } from '../utils/seo'
 import aboutWarehouse from '../assets/about-warehouse.jpg'
 import aboutMetals from '../assets/about-metals.jpg'
 import AboutWhoWeAreSection from '../components/AboutWhoWeAreSection'
@@ -7,11 +9,22 @@ import OurStrengths from '../components/OurStrengths'
 import OurBusinessApproach from '../components/OurBusinessApproach'
 
 export default function AboutPage() {
+  useEffect(() => {
+    updatePageSeo({
+      title: 'About Ranuja Metal Industries | Ferrous & Non-Ferrous Metal Supplier',
+      description:
+        'Learn about Ranuja Metal Industries, a ferrous metal stockist and non-ferrous metal supplier of stainless steel (SS 202, SS 304, SS 410), copper, brass, aluminium and industrial metal products.',
+      keywords:
+        'Ranuja Metal Industries, Ferrous Metal Stockist, Non Ferrous Metal Supplier, Metal Stockist and Supplier',
+      path: '/about',
+    })
+  }, [])
+
   return (
     <>
       <section
         aria-labelledby="about-hero-heading"
-        className="relative w-full bg-[#07509A] border-b-4 border-[#123B68] py-16 sm:py-20 lg:py-24 overflow-hidden"
+        className="relative w-full bg-[#07509A] border-b-4 border-[#123B68] py-12 sm:py-14 lg:py-4.5 overflow-hidden"
       >
         {/* Subtle Architectural Blueprint Grid (No Gradients) */}
         <div

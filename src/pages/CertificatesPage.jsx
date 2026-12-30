@@ -49,7 +49,7 @@ export default function CertificatesPage() {
           aria-hidden="true"
         />
 
-        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 sm:py-24 lg:py-32">
+        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 sm:py-14 lg:py-25">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
             {/* LEFT CONTENT */}
             <div className="lg:col-span-6 xl:col-span-5 min-w-0">

@@ -4,6 +4,8 @@ import { ArrowLeft, ArrowRight, ChevronRight, Phone } from 'lucide-react'
 import { getProductsForMaterial } from '../data/productMaterialData'
 import { getProductMaterialImage } from '../data/productMaterialImages'
 import { getProductSeoSlug } from '../data/products'
+import { getMaterialSeoSlug } from '../components/MaterialCategoriesGrid'
+import { SITE_URL, updatePageSeo } from '../utils/seo'
 import ctaBg from '../assets/about-warehouse.jpg'
 
 export default function MaterialDetailPage() {
@@ -14,7 +16,22 @@ export default function MaterialDetailPage() {
 
   useEffect(() => {
     if (data) {
-      document.title = `${data.material.name} Products | Ranuja Metal Industries`
+      const matSeoSlug = getMaterialSeoSlug(data.material.slug)
+      updatePageSeo({
+        title: `${data.material.name} Products Supplier in India | Ranuja Metal Industries`,
+        description: data.material.description,
+        keywords: `${data.material.name} Supplier in India, ${data.material.name} Stockist, Ranuja Metal Industries`,
+        path: `/materials/${matSeoSlug}`,
+        jsonLd: {
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+            { '@type': 'ListItem', position: 2, name: 'Materials', item: `${SITE_URL}/materials` },
+            { '@type': 'ListItem', position: 3, name: data.material.name, item: `${SITE_URL}/materials/${matSeoSlug}` },
+          ],
+        },
+      })
     }
   }, [data])
 

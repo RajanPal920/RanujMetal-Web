@@ -94,7 +94,7 @@ export default function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 w-full bg-[#FFFFFF] border-b-4 border-[#123B68] shadow-[0_2px_12px_rgba(18,59,104,0.08)]">
-      <div className="relative flex h-24 md:h-[124px] w-full items-stretch justify-between">
+      <div className="relative flex h-20 md:h-[125px] w-full items-stretch justify-between">
         {/* LEFT: White Logo Zone */}
         <div className="flex shrink-0 items-center bg-[#FFFFFF] pl-4 sm:pl-6 lg:pl-8 pr-4 z-10">
           <Link
@@ -212,11 +212,10 @@ export default function Navbar() {
                           <Link
                             to={item.href}
                             aria-current={isActive ? 'page' : undefined}
-                            className={`relative py-2 text-[16.5px] xl:text-[18px] font-bold tracking-[0.01em] text-[#FFFFFF] transition-opacity duration-200 hover:opacity-85 ${
-                              isActive
-                                ? 'after:absolute after:bottom-0 after:left-0 after:h-[3px] after:w-full after:bg-[#FFFFFF]'
-                                : ''
-                            }`}
+                            className={`relative py-2 text-[16.5px] xl:text-[18px] font-bold tracking-[0.01em] text-[#FFFFFF] transition-opacity duration-200 hover:opacity-85 ${isActive
+                              ? 'after:absolute after:bottom-0 after:left-0 after:h-[3px] after:w-full after:bg-[#FFFFFF]'
+                              : ''
+                              }`}
                           >
                             {item.label}
                           </Link>
@@ -228,9 +227,8 @@ export default function Navbar() {
                             className="p-1 text-[#FFFFFF] hover:opacity-80 focus:outline-none"
                           >
                             <ChevronDown
-                              className={`h-4.5 w-4.5 transition-transform duration-200 ${
-                                isMaterialsOpen ? 'rotate-180' : ''
-                              }`}
+                              className={`h-4.5 w-4.5 transition-transform duration-200 ${isMaterialsOpen ? 'rotate-180' : ''
+                                }`}
                               strokeWidth={2.5}
                             />
                           </button>

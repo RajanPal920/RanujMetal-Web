@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight, ChevronRight, Phone } from 'lucide-react'
+import { updatePageSeo } from '../utils/seo'
 import {
   MATERIALS_LIST,
   getMaterialSeoSlug,
@@ -9,14 +10,14 @@ import heroWarehouse from '../assets/materials-hero.jpg'
 import ctaBg from '../assets/about-warehouse.jpg'
 export default function MaterialsPage() {
   useEffect(() => {
-    document.title = 'Materials | Ranuja Metal Industries'
-    const metaDesc = document.querySelector('meta[name="description"]')
-    if (metaDesc) {
-      metaDesc.setAttribute(
-        'content',
-        'Explore our extensive range of ferrous and non-ferrous metals including Stainless Steel, Copper, Brass, Aluminium, Titanium, Inconel, Monel, Carbon Steel, Nickel, Alloy Steel and Mild Steel.'
-      )
-    }
+    updatePageSeo({
+      title: 'Metal Materials Supplier | Stainless Steel, Copper, Brass & Aluminium | Ranuja Metal Industries',
+      description:
+        'Explore ferrous and non-ferrous metal materials supplied by Ranuja Metal Industries, including stainless steel (SS 202, SS 304, SS 410), copper, brass, aluminium and industrial alloys.',
+      keywords:
+        'Ferrous and Non Ferrous Metal Supplier, Stainless Steel Supplier in India, Copper Supplier in India, Brass Supplier in India, Aluminium Supplier in India',
+      path: '/materials',
+    })
   }, [])
 
   return (
@@ -40,7 +41,7 @@ export default function MaterialsPage() {
           aria-hidden="true"
         />
 
-        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
+        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 sm:py-14 lg:py-20">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
             {/* LEFT CONTENT */}
             <div className="lg:col-span-6 xl:col-span-5 min-w-0">
@@ -80,10 +81,10 @@ export default function MaterialsPage() {
                 requirements.
               </p>
 
-              <div className="mt-7 flex flex-wrap items-center gap-3">
+              <div className="mt-7 flex flex items-center gap-3">
                 <a
                   href="#material-collection"
-                  className="group inline-flex items-center justify-center gap-2 rounded-md bg-[#FFFFFF] px-6 py-3 text-[13px] font-bold uppercase tracking-[0.05em] text-[#07509A] shadow-[0_6px_18px_rgba(18,59,104,0.25)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#123B68] hover:text-[#FFFFFF]"
+                  className="group inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md bg-[#FFFFFF] px-6 py-3 text-[13px] font-bold uppercase tracking-[0.05em] text-[#07509A] shadow-[0_6px_18px_rgba(18,59,104,0.25)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#123B68] hover:text-[#FFFFFF]"
                 >
                   <span>Explore Materials</span>
                   <ArrowRight
@@ -94,12 +95,17 @@ export default function MaterialsPage() {
                 </a>
                 <Link
                   to="/contact"
-                  className="inline-flex items-center justify-center gap-2 rounded-md border-2 border-[#FFFFFF] bg-transparent px-6 py-3 text-[13px] font-bold uppercase tracking-[0.05em] text-[#FFFFFF] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#FFFFFF] hover:text-[#123B68]"
+                  className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md border-2 border-[#FFFFFF] bg-transparent px-6 py-3 text-[13px] font-bold uppercase tracking-[0.05em] text-[#FFFFFF] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#FFFFFF] hover:text-[#123B68]"
                 >
                   <Phone className="h-4 w-4" strokeWidth={2.5} aria-hidden="true" />
                   <span>Request An Enquiry</span>
                 </Link>
               </div>
+
+              <p className="mt-5 text-[13.5px] font-semibold text-[#FFFFFF]/80">
+                Supplying Stainless Steel (SS 202, SS 304, SS 410), Copper,
+                Brass, Aluminium &amp; Industrial Alloys.
+              </p>
             </div>
 
             {/* RIGHT VISUAL */}

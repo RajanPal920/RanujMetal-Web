@@ -1,6 +1,8 @@
 // src/pages/ProductsPage.jsx
+import { useEffect } from 'react'
 import { ArrowRight, Phone } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import { updatePageSeo } from '../utils/seo'
 import heroMain from '../assets/products-hero-main.jpg'
 import ctaBg from '../assets/about-warehouse.jpg'
 import ProductCatalogueSection from '../components/ProductCatalogueSection'
@@ -38,7 +40,7 @@ function ProductsHero() {
             />
 
             {/* Reduced top padding */}
-            <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-6 sm:py-10 lg:py-12">
+            <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-6 sm:py-10 lg:py-9">
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
 
                     {/* ── LEFT CONTENT ── */}
@@ -69,10 +71,10 @@ function ProductsHero() {
                         </p>
 
                         {/* CTA buttons — high contrast on blue hero */}
-                        <div className="mt-6 flex flex-wrap items-center gap-3">
+                        <div className="mt-6 flex items-center gap-3">
                             <a
                                 href="#product-catalogue"
-                                className="group/btn inline-flex items-center justify-center gap-2 rounded-md bg-[#FFFFFF] px-5 py-3 text-[12.5px] sm:text-[13px] font-bold uppercase tracking-[0.05em] text-[#07509A] shadow-[0_6px_18px_rgba(18,59,104,0.25)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#123B68] hover:text-[#FFFFFF] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFFFFF] focus-visible:ring-offset-2 focus-visible:ring-offset-[#07509A]"
+                                className="group/btn inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md bg-[#FFFFFF] px-5 py-3 text-[12.5px] sm:text-[13px] font-bold uppercase tracking-[0.05em] text-[#07509A] shadow-[0_6px_18px_rgba(18,59,104,0.25)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#123B68] hover:text-[#FFFFFF] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFFFFF] focus-visible:ring-offset-2 focus-visible:ring-offset-[#07509A]"
                             >
                                 <span>Explore Our Products</span>
                                 <ArrowRight
@@ -84,7 +86,7 @@ function ProductsHero() {
 
                             <a
                                 href="/contact"
-                                className="group/btn2 inline-flex items-center justify-center gap-2 rounded-md border-2 border-[#FFFFFF] bg-transparent px-5 py-3 text-[12.5px] sm:text-[13px] font-bold uppercase tracking-[0.05em] text-[#FFFFFF] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#FFFFFF] hover:text-[#123B68] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFFFFF] focus-visible:ring-offset-2 focus-visible:ring-offset-[#07509A]"
+                                className="group/btn2 inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md border-2 border-[#FFFFFF] bg-transparent px-5 py-3 text-[12.5px] sm:text-[13px] font-bold uppercase tracking-[0.05em] text-[#FFFFFF] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#FFFFFF] hover:text-[#123B68] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFFFFF] focus-visible:ring-offset-2 focus-visible:ring-offset-[#07509A]"
                             >
                                 <Phone className="h-4 w-4 shrink-0" strokeWidth={2.5} aria-hidden="true" />
                                 <span>Request An Enquiry</span>
@@ -166,6 +168,17 @@ function ProductsHero() {
 }
 
 export default function ProductsPage() {
+    useEffect(() => {
+        updatePageSeo({
+            title: 'Industrial Metal Products Supplier | Stainless Steel, Pipes & Bars | Ranuja Metal Industries',
+            description:
+                'Explore Ranuja Metal Industries product range including SS 202, SS 304, SS 410, copper, brass, aluminium, industrial pipes, fittings, sheets, plates, round bars, hex bars and fasteners.',
+            keywords:
+                'Industrial Metal Products Supplier, Stainless Steel Products Supplier, Metal Stockist in India, Industrial Pipe Supplier, Metal Sheets and Plates Stockist',
+            path: '/products',
+        })
+    }, [])
+
     return (
         <>
             <ProductsHero />

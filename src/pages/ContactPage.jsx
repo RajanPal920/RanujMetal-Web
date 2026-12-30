@@ -1,5 +1,6 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { updatePageSeo } from '../utils/seo'
 import CtaSection from '../components/CtaSection'
 import {
   Check,
@@ -23,6 +24,16 @@ const MAP_EMBED_URL =
   'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3520.0697636080163!2d76.5904831!3d28.083414800000003!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390d53afa9701c23%3A0x2ab9a3ab79004f70!2sRanuja%20Metal%20Industries!5e0!3m2!1sen!2sin!4v1798616313090!5m2!1sen!2sin'
 
 export default function ContactPage() {
+  useEffect(() => {
+    updatePageSeo({
+      title: 'Contact Ranuja Metal Industries | Metal Supplier in Haryana',
+      description:
+        'Contact Ranuja Metal Industries for enquiries about stainless steel (SS 202, SS 304, SS 410), copper, brass, aluminium, pipes, fittings and industrial metal products.',
+      keywords:
+        'Metal Supplier in Haryana, Steel Supplier in Haryana, Industrial Metal Supplier in Haryana, Stainless Steel Supplier in Haryana, Ranuja Metal Industries',
+      path: '/contact',
+    })
+  }, [])
   const [copiedKey, setCopiedKey] = useState(null)
   const [formData, setFormData] = useState({
     fullName: '',
@@ -176,6 +187,23 @@ export default function ContactPage() {
                 Have questions about our products or metal requirements? Connect
                 with our team. We are here to help you.
               </p>
+
+              <div className="mt-7 flex flex-wrap items-center gap-3">
+                <a
+                  href="tel:+919649253077"
+                  className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md bg-[#FFFFFF] px-6 py-3 text-[13px] font-bold uppercase tracking-[0.05em] text-[#07509A] shadow-[0_6px_18px_rgba(18,59,104,0.25)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#123B68] hover:text-[#FFFFFF]"
+                >
+                  <Phone className="h-4 w-4" strokeWidth={2.5} aria-hidden="true" />
+                  <span>Call +91 9649253077</span>
+                </a>
+                <a
+                  href="mailto:ranujametalsindustries@gmail.com"
+                  className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md border-2 border-[#FFFFFF] bg-transparent px-6 py-3 text-[13px] font-bold uppercase tracking-[0.05em] text-[#FFFFFF] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#FFFFFF] hover:text-[#123B68]"
+                >
+                  <Mail className="h-4 w-4" strokeWidth={2.5} aria-hidden="true" />
+                  <span>Email Us</span>
+                </a>
+              </div>
             </div>
 
             {/* RIGHT: Framed Support Image */}

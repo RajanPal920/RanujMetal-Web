@@ -118,7 +118,7 @@ export default function HeroSlider() {
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
     >
-      <div className="relative grid grid-cols-1 lg:grid-cols-12 min-h-[640px] lg:h-[710px] xl:h-[740px]">
+      <div className="relative grid grid-cols-1 lg:grid-cols-12 min-h-[540px] lg:h-[600px] xl:h-[620px]">
         {/* LEFT PANEL: Clean Steel White Editorial Content Area (~42-45% width) */}
         <div className="relative z-10 order-2 lg:order-1 lg:col-span-5 flex flex-col justify-between bg-[#FFFFFF] px-5 sm:px-8 lg:pl-12 xl:pl-16 lg:pr-12 py-9 sm:py-11 lg:py-14 lg:border-r lg:border-[#B8C4D0]/50">
           {/* Animated Slide Content */}

@@ -1,7 +1,8 @@
 import { useEffect } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { ArrowRight, ChevronRight, Phone } from 'lucide-react'
-import { getProductBySlug, PRODUCTS } from '../data/products'
+import { getProductBySlug, getProductSeoSlug, PRODUCTS } from '../data/products'
+import { SITE_URL, updatePageSeo } from '../utils/seo'
 import MaterialCategoriesGrid from '../components/MaterialCategoriesGrid'
 import ctaBg from '../assets/about-warehouse.jpg'
 
@@ -11,7 +12,22 @@ export default function ProductDetailPage() {
 
   useEffect(() => {
     if (product) {
-      document.title = `${product.name} | Ranuja Metal Industries`
+      const seoSlug = getProductSeoSlug(product.slug)
+      updatePageSeo({
+        title: `${product.name} Supplier in India | Ranuja Metal Industries`,
+        description: product.shortDescription,
+        keywords: `${product.name} Supplier in India, ${product.name} Stockist, Ranuja Metal Industries`,
+        path: `/products/${seoSlug}`,
+        jsonLd: {
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+            { '@type': 'ListItem', position: 2, name: 'Products', item: `${SITE_URL}/products` },
+            { '@type': 'ListItem', position: 3, name: product.name, item: `${SITE_URL}/products/${seoSlug}` },
+          ],
+        },
+      })
     }
   }, [product])
 

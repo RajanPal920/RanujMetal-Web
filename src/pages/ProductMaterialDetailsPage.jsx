@@ -5,6 +5,7 @@ import { getProductMaterialDetails } from '../data/productMaterialData'
 import { getProductMaterialImage } from '../data/productMaterialImages'
 import { getProductSeoSlug, getRelatedProducts, PRODUCTS } from '../data/products'
 import { getMaterialSeoSlug } from '../components/MaterialCategoriesGrid'
+import { SITE_URL, updatePageSeo } from '../utils/seo'
 import ctaBg from '../assets/about-warehouse.jpg'
 
 export default function ProductMaterialDetailsPage() {
@@ -13,7 +14,25 @@ export default function ProductMaterialDetailsPage() {
 
   useEffect(() => {
     if (details) {
-      document.title = `${details.title} | Ranuja Metal Industries`
+      const prodSeoSlug = getProductSeoSlug(details.product.slug)
+      const matSeoSlug = getMaterialSeoSlug(details.material.slug)
+      const pagePath = `/products/${prodSeoSlug}/${matSeoSlug}`
+      updatePageSeo({
+        title: `${details.title} Supplier in India | Ranuja Metal Industries`,
+        description: details.overview,
+        keywords: `${details.title}, ${details.material.name} ${details.product.name} Supplier, Ranuja Metal Industries`,
+        path: pagePath,
+        jsonLd: {
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+            { '@type': 'ListItem', position: 2, name: 'Products', item: `${SITE_URL}/products` },
+            { '@type': 'ListItem', position: 3, name: details.product.name, item: `${SITE_URL}/products/${prodSeoSlug}` },
+            { '@type': 'ListItem', position: 4, name: details.material.name, item: `${SITE_URL}${pagePath}` },
+          ],
+        },
+      })
     }
   }, [details])
 
