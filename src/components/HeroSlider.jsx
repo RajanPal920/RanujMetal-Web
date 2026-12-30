@@ -115,8 +115,6 @@ export default function HeroSlider() {
       aria-label="Ranuja Metal Industries Featured Highlights"
       aria-roledescription="carousel"
       className="relative w-full bg-[#F3F6FA] border-b border-[#B8C4D0]/60 overflow-hidden"
-      onMouseEnter={() => setIsPaused(true)}
-      onMouseLeave={() => setIsPaused(false)}
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
     >

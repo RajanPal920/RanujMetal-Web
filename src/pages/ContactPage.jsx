@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import CtaSection from '../components/CtaSection'
 import {
   Check,
   ChevronRight,
@@ -613,6 +614,8 @@ export default function ContactPage() {
           />
         </div>
       </section>
+
+      <CtaSection />
     </div>
   )
 }

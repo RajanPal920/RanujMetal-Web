@@ -249,10 +249,15 @@ export default function IndustriesSection() {
           </p>
         </div>
 
-        {/* 3-Column Uniform Height 3D Flip Card Grid */}
-        <div className="mt-10 lg:mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7 items-stretch">
-          {INDUSTRIES.map((industry) => (
-            <IndustryFlipCard key={industry.id} industry={industry} />
+        {/* 3-Column Uniform Height 3D Flip Card Grid (last 2 centered on desktop) */}
+        <div className="mt-10 lg:mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-6 lg:gap-7 items-stretch">
+          {INDUSTRIES.map((industry, index) => (
+            <div
+              key={industry.id}
+              className={index === 6 ? 'lg:col-span-2 lg:col-start-2' : 'lg:col-span-2'}
+            >
+              <IndustryFlipCard industry={industry} />
+            </div>
           ))}
         </div>
       </div>
