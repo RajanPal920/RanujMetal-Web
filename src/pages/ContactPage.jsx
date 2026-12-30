@@ -215,7 +215,7 @@ export default function ContactPage() {
                   CONTACT PERSON
                 </p>
                 <h2 className="mt-2 text-[22px] font-extrabold text-[#123B68]">
-                  Jagdish
+                  Mr. Jagdish Devasi
                 </h2>
                 <p className="mt-1.5 text-[13.5px] font-semibold text-[#123B68]/70">
                   Ranuja Metal Industries

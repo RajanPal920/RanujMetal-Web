@@ -284,6 +284,36 @@ export default function CertificatesPage() {
             </div>
           </div>
 
+          {/* Embedded Udyam Certificate PDF Viewer */}
+          <div className="mt-10 overflow-hidden rounded-xl border-2 border-[#123B68]/15 bg-[#FFFFFF] shadow-[0_12px_32px_rgba(18,59,104,0.10)]">
+            <div className="flex flex-wrap items-center justify-between gap-3 bg-[#123B68] px-6 py-4 text-[#FFFFFF]">
+              <div>
+                <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#FFFFFF]/75">
+                  Document Preview
+                </p>
+                <h3 className="text-[17px] sm:text-[18px] font-extrabold">
+                  Udyam Registration Certificate — UDYAM-HR-05-0100530
+                </h3>
+              </div>
+              <a
+                href={udyamPdf}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-md bg-[#FFFFFF] px-4 py-2 text-[12.5px] font-extrabold uppercase tracking-[0.06em] text-[#07509A] transition-colors hover:bg-[#F5F8FC]"
+              >
+                <span>Open in New Tab</span>
+                <ExternalLink className="h-3.5 w-3.5" strokeWidth={2.5} aria-hidden="true" />
+              </a>
+            </div>
+            <div className="w-full h-[540px] sm:h-[680px] bg-[#F5F8FC]">
+              <iframe
+                title="Udyam Registration Certificate PDF"
+                src={`${udyamPdf}#view=FitH`}
+                className="h-full w-full border-0"
+              />
+            </div>
+          </div>
+
           {/* 3-Column Documentation & Quality Commitment */}
           <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
             <div className="rounded-xl border border-[#123B68]/12 bg-[#FFFFFF] p-6 shadow-[0_4px_16px_rgba(18,59,104,0.05)]">
