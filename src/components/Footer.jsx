@@ -164,7 +164,7 @@ export default function Footer() {
                 </span>
                 <p className="text-[13.5px] font-semibold leading-[1.55] text-[#FFFFFF]/85">
                   Plot No. 432, Banipur Chowk, Bawal Rewari Road, Bawal
-                  Industrial Model Town, Bawal, Haryana
+                  Industrial Model Town, Bawal, Haryana – 123501
                 </p>
               </div>
             </div>
