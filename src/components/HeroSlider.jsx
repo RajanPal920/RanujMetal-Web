@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react'
 import heroWarehouse from '../assets/hero-warehouse.jpg'
 import heroStainless from '../assets/hero-stainless.jpg'
@@ -15,8 +16,8 @@ const SLIDES = [
     products: ['Stainless Steel', 'Copper', 'Brass', 'Aluminium'],
     badgeTitle: 'Complete Stock Range',
     badgeValue: 'Sheets • Coils • Plates • Rods',
-    primaryCta: { label: 'Explore Our Products', href: '#products' },
-    secondaryCta: { label: 'Get A Quote', href: '#quote' },
+    primaryCta: { label: 'Explore Our Products', href: '/products' },
+    secondaryCta: { label: 'Get A Quote', href: '/contact' },
     image: heroWarehouse,
     imageAlt:
       'Modern metal stockist warehouse showcasing stainless steel sheets, coils, copper, brass, and aluminium stock',
@@ -30,8 +31,8 @@ const SLIDES = [
     products: ['SS 202', 'SS 304', 'SS 410', 'Sheets & Coils'],
     badgeTitle: 'Available SS Grades',
     badgeValue: '202 • 304 • 410 Series',
-    primaryCta: { label: 'Explore Products', href: '#products' },
-    secondaryCta: { label: 'Contact Us', href: '#contact' },
+    primaryCta: { label: 'Explore Products', href: '/materials/stainless-steel-manufacturer-in-haryana' },
+    secondaryCta: { label: 'Contact Us', href: '/contact' },
     image: heroStainless,
     imageAlt:
       'Polished stainless steel sheets, reflective coils, and precision-cut metal plates in an industrial warehouse',
@@ -45,8 +46,8 @@ const SLIDES = [
     products: ['Pipes & Tubes', 'Pipe Fittings', 'Circles', 'Rings'],
     badgeTitle: 'Industrial Supply',
     badgeValue: 'Seamless & Welded Pipes',
-    primaryCta: { label: 'View Our Range', href: '#products' },
-    secondaryCta: { label: 'Get In Touch', href: '#contact' },
+    primaryCta: { label: 'View Our Range', href: '/products/pipe-manufacturer-in-manesar' },
+    secondaryCta: { label: 'Get In Touch', href: '/contact' },
     image: heroPipes,
     imageAlt:
       'Stainless steel pipes, metal pipe fittings, and industrial tubing neatly arranged in a warehouse',
@@ -60,8 +61,8 @@ const SLIDES = [
     products: ['Round Bars', 'Hex Bars', 'Brass Rods', 'Copper Bars'],
     badgeTitle: 'Precision Bars',
     badgeValue: 'Round • Hex • Square • Flat',
-    primaryCta: { label: 'Discover More', href: '#about' },
-    secondaryCta: { label: 'Request An Inquiry', href: '#quote' },
+    primaryCta: { label: 'Discover More', href: '/about' },
+    secondaryCta: { label: 'Request An Inquiry', href: '/contact' },
     image: heroBars,
     imageAlt:
       'Round bars, hex bars, brass, copper, and aluminium metal stock organized in an industrial warehouse',
@@ -113,15 +114,15 @@ export default function HeroSlider() {
     <section
       aria-label="Ranuja Metal Industries Featured Highlights"
       aria-roledescription="carousel"
-      className="relative w-full bg-[#123B68] border-b border-[#07509A] overflow-hidden"
+      className="relative w-full bg-[#F3F6FA] border-b border-[#B8C4D0]/60 overflow-hidden"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
     >
-      <div className="grid grid-cols-1 lg:grid-cols-12 min-h-[600px] lg:h-[660px] xl:h-[675px]">
-        {/* LEFT PANEL: Dark Blue Content Area */}
-        <div className="order-2 lg:order-1 lg:col-span-5 flex flex-col justify-between bg-[#123B68] px-5 sm:px-8 lg:pl-10 xl:pl-16 lg:pr-8 py-8 sm:py-10 lg:py-12">
+      <div className="relative grid grid-cols-1 lg:grid-cols-12 min-h-[640px] lg:h-[710px] xl:h-[740px]">
+        {/* LEFT PANEL: Clean Steel White Editorial Content Area (~42-45% width) */}
+        <div className="relative z-10 order-2 lg:order-1 lg:col-span-5 flex flex-col justify-between bg-[#FFFFFF] px-5 sm:px-8 lg:pl-12 xl:pl-16 lg:pr-12 py-9 sm:py-11 lg:py-14 lg:border-r lg:border-[#B8C4D0]/50">
           {/* Animated Slide Content */}
           <div key={activeSlide.id} className="my-auto">
             {/* Label */}
@@ -130,14 +131,14 @@ export default function HeroSlider() {
               style={{ animation: 'rmiSlideUp 0.45s cubic-bezier(0.22,1,0.36,1) both' }}
             >
               <span className="h-[3px] w-8 bg-[#07509A]" aria-hidden="true" />
-              <span className="text-[12px] sm:text-[13px] font-bold uppercase tracking-[0.18em] text-white">
+              <span className="text-[12px] sm:text-[13px] font-bold uppercase tracking-[0.18em] text-[#07509A]">
                 {activeSlide.label}
               </span>
             </div>
 
             {/* Big Bold Heading */}
             <h1
-              className="text-[30px] sm:text-[38px] md:text-[42px] lg:text-[44px] xl:text-[52px] font-extrabold uppercase leading-[1.08] tracking-[-0.015em] text-white"
+              className="text-[30px] sm:text-[38px] md:text-[42px] lg:text-[44px] xl:text-[52px] font-extrabold uppercase leading-[1.08] tracking-[-0.015em] text-[#123B68]"
               style={{ animation: 'rmiSlideUp 0.55s cubic-bezier(0.22,1,0.36,1) 0.06s both' }}
             >
               {activeSlide.heading}
@@ -145,7 +146,7 @@ export default function HeroSlider() {
 
             {/* Description */}
             <p
-              className="mt-4 max-w-lg text-[15px] sm:text-[16px] xl:text-[17px] font-medium leading-[1.6] text-[#FFFFFF]"
+              className="mt-4 max-w-lg text-[15px] sm:text-[16px] xl:text-[17px] font-bold leading-[1.6] text-[#123B68]/85"
               style={{ animation: 'rmiSlideUp 0.6s cubic-bezier(0.22,1,0.36,1) 0.12s both' }}
             >
               {activeSlide.description}
@@ -175,9 +176,9 @@ export default function HeroSlider() {
               className="mt-7 flex flex-col sm:flex-row items-stretch sm:items-center gap-3"
               style={{ animation: 'rmiSlideUp 0.7s cubic-bezier(0.22,1,0.36,1) 0.24s both' }}
             >
-              <a
-                href={activeSlide.primaryCta.href}
-                className="group inline-flex items-center justify-center gap-2 rounded-md bg-[#FFFFFF] px-6 py-3.5 text-[15px] font-bold tracking-[0.01em] text-[#07509A] transition-colors duration-200 hover:bg-[#123B68] hover:text-[#FFFFFF] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFFFFF] focus-visible:ring-offset-2 whitespace-nowrap"
+              <Link
+                to={activeSlide.primaryCta.href}
+                className="group inline-flex items-center justify-center gap-2 rounded-md bg-[#07509A] px-6 py-3.5 text-[15px] font-bold tracking-[0.01em] text-[#FFFFFF] transition-colors duration-200 hover:bg-[#123B68] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#07509A] focus-visible:ring-offset-2 whitespace-nowrap"
               >
                 <span>{activeSlide.primaryCta.label}</span>
                 <ArrowRight
@@ -185,13 +186,13 @@ export default function HeroSlider() {
                   strokeWidth={2.5}
                   aria-hidden="true"
                 />
-              </a>
-              <a
-                href={activeSlide.secondaryCta.href}
-                className="inline-flex items-center justify-center rounded-md border-2 border-[#FFFFFF] bg-transparent px-6 py-3.5 text-[15px] font-bold tracking-[0.01em] text-[#FFFFFF] transition-colors duration-200 hover:bg-[#FFFFFF] hover:text-[#07509A] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFFFFF] focus-visible:ring-offset-2 whitespace-nowrap"
+              </Link>
+              <Link
+                to={activeSlide.secondaryCta.href}
+                className="inline-flex items-center justify-center rounded-md border-2 border-[#123B68] bg-[#FFFFFF] px-6 py-3.5 text-[15px] font-bold tracking-[0.01em] text-[#123B68] transition-colors duration-200 hover:bg-[#123B68] hover:text-[#FFFFFF] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#07509A] focus-visible:ring-offset-2 whitespace-nowrap"
               >
                 {activeSlide.secondaryCta.label}
-              </a>
+              </Link>
             </div>
           </div>
 
@@ -217,13 +218,13 @@ export default function HeroSlider() {
                   >
                     <span
                       className={`text-[12px] sm:text-[13px] font-bold tracking-[0.08em] transition-colors duration-200 ${isActive
-                        ? 'text-[#FFFFFF]'
-                        : 'text-[#FFFFFF]/60 group-hover:text-[#FFFFFF]'
+                        ? 'text-[#07509A]'
+                        : 'text-[#123B68]/45 group-hover:text-[#123B68]'
                         }`}
                     >
                       {slide.id}
                     </span>
-                    <span className="relative block h-[3px] w-full bg-[#123B68]/15 overflow-hidden">
+                    <span className="relative block h-[3px] w-full bg-[#B8C4D0]/50 overflow-hidden">
                       {isActive && (
                         <span
                           className="absolute inset-y-0 left-0 bg-[#07509A]"

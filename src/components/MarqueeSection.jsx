@@ -1,7 +1,5 @@
 const MARQUEE_ITEMS = [
   'STAINLESS STEEL',
-  'CARBON STEEL',
-  'MILD STEEL',
   'COPPER',
   'BRASS',
   'ALUMINIUM',
@@ -43,7 +41,7 @@ export default function MarqueeSection() {
   return (
     <section
       aria-label="Ranuja Metal Industries Product Range Ticker"
-      className="group relative w-full overflow-hidden bg-[#FFFFFF] border-y-2 border-[#07509A] py-5 sm:py-6 md:py-7"
+      className="group relative flex h-[60px] sm:h-[70px] lg:h-[80px] w-full items-center overflow-hidden bg-[#FFFFFF] border-y border-[#B8C4D0]"
     >
       <div className="flex w-max rmi-marquee-ltr group-hover:[animation-play-state:paused] motion-reduce:[animation:none]">
         <MarqueeTrack />
